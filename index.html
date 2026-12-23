@@ -345,6 +345,7 @@
     .waiter-sum { flex-shrink: 0; font-size: 17px; font-weight: 500; color: #5A6075; font-variant-numeric: tabular-nums; }
     .waiter-total { display: flex; align-items: baseline; justify-content: space-between; margin-top: 22px; }
     .waiter-total-label { font-size: 18px; color: #5A6075; }
+    .waiter-note { margin-top: 6px; text-align: right; font-size: 14px; opacity: .75; }
     .waiter-total-sum { font-size: 32px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
     @media (min-width: 640px) {
@@ -507,6 +508,7 @@ ym(114133695, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
       <span class="waiter-total-label">Итого</span>
       <span class="waiter-total-sum" id="waiterTotal"></span>
     </div>
+    <div class="waiter-note">обслуживание 15% начисляется отдельно</div>
   </div>
 </div>
 
@@ -515,766 +517,498 @@ ym(114133695, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
 //  MENU DATA
 // ─────────────────────────────
 const menuData = [
-  // ── КУХНЯ ──
-  {
-    id: 'salads', section: 'kitchen',
-    name: 'Салаты', name_kz: 'Салаттар', name_en: 'Salads',
-    items: [
-      { name: 'Греческий', name_kz: 'Грек салаты', name_en: 'Greek Salad', img: 'img/greek.webp', price: 2690 },
-      { name: 'Жареный баклажан с томатами', name_kz: 'Қызанақпен қуырылған баялды', name_en: 'Fried Eggplant with Tomatoes', img: 'img/eggplant.webp', price: 2890 },
-      { name: 'Кацу салат с курицей и овощами', name_kz: 'Тауық кацу салаты', name_en: 'Chicken Katsu Salad', img: 'img/katsu_salad.webp', price: 2790 },
-      { name: 'Руккола с креветками с соусом терияки', name_kz: 'Асшаян қосылған руккола', name_en: 'Arugula & Shrimp with Teriyaki', img: 'img/arugula.webp', price: 3590 },
-      { name: 'Салат с древесными грибами', name_kz: 'Ағаш саңырауқұлақ салаты', name_en: 'Wood Ear Mushroom Salad', img: 'img/wood_mushroom.webp', price: 2890 },
-      { name: 'Салат с телятиной в имбирной заправке', name_kz: 'Зімбір тұздығымен бұзау еті салаты', name_en: 'Veal Salad with Ginger Dressing', img: 'img/veal_ginger.webp', price: 3590 },
-      { name: 'Салат с телятиной и карамельным ананасом', name_kz: 'Карамель ананаспен бұзау еті салаты', name_en: 'Veal Salad with Caramelized Pineapple', img: 'img/veal_pineapple.webp', price: 3990 },
-      { name: 'Салат с тунцом', name_kz: 'Тунец салаты', name_en: 'Tuna Salad', img: 'img/tuna_salad.webp', price: 3490 },
-      { name: 'Салат с угрем', name_kz: 'Жыланбалық салаты', name_en: 'Eel Salad', img: 'img/eel_salad.webp', price: 3390 },
-      { name: 'Свекольный салат с фетой', name_kz: 'Фета қосылған қызылша салаты', name_en: 'Beetroot Salad with Feta', img: 'img/beet_salad.webp', price: 2290 },
-      { name: 'Стейк салат из телятины с артишоками', name_kz: 'Артишок қосылған стейк салат', name_en: 'Veal Steak Salad with Artichokes', img: 'img/steak_salad.webp', price: 4990 },
-      { name: 'Тар тар из лосося', name_kz: 'Лосось тартары', name_en: 'Salmon Tartare', price: 3390 },
-      { name: 'Цезарь с курицей', name_kz: 'Тауық қосылған Цезарь', name_en: 'Chicken Caesar', img: 'img/caesar.webp', price: 2990 },
-    ]
-  },
-  {
-    id: 'cold_appetizers', section: 'kitchen',
-    name: 'Холодные закуски', name_kz: 'Суық тіскебасарлар', name_en: 'Cold Appetizers',
-    items: [
-      { name: 'Малосольное плато', name_kz: 'Тұздалған балық платосы', name_en: 'Lightly Salted Fish Platter', price: 2590 },
-      { name: 'Мясная нарезка', name_kz: 'Ет платосы', name_en: 'Meat Platter', price: 7490 },
-      { name: 'Овощная нарезка', name_kz: 'Көкөніс платосы', name_en: 'Vegetable Platter', price: 4090 },
-      { name: 'Рыбная нарезка', name_kz: 'Балық платосы', name_en: 'Fish Platter', price: 8090 },
-      { name: 'Сырная нарезка', name_kz: 'Ірімшік платосы', name_en: 'Cheese Platter', img: 'img/cheese_plate.webp', price: 5490 },
-      { name: 'Татаки с лососем и авокадо', name_kz: 'Лосось пен авокадо татаки', name_en: 'Salmon Avocado Tataki', desc: 'Лосось в фирменном соусе, хрустящий авокадо, маринованный рис, кисло-сладкий соус и красная икра', price: 2990 },
-      { name: 'Фруктовая нарезка', name_kz: 'Жеміс платосы', name_en: 'Fruit Platter', price: 6590 },
-    ]
-  },
-  {
-    id: 'asian_snacks', section: 'kitchen',
-    name: 'Азиатские закуски', name_kz: 'Азиялық тіскебасарлар', name_en: 'Asian Appetizers',
-    items: [
-      { name: 'Капуста кимчи', name_kz: 'Кимчи қырыққабат', name_en: 'Kimchi Cabbage', price: 590 },
-      { name: 'Кацу сэндвич с курицей', name_kz: 'Тауық еті қосылған кацу сэндвич', name_en: 'Chicken Katsu Sando', img: 'img/katsu_sando.webp', price: 1590 },
-      { name: 'Креветки медовые', name_kz: 'Балды асшаян', name_en: 'Honey Shrimp', img: 'img/honey_shrimp.webp', price: 2290 },
-      { name: 'Креветки том ям', name_kz: 'Том ям асшаяны', name_en: 'Tom Yum Shrimp', img: 'img/tomyum_shrimp.webp', price: 2290 },
-      { name: 'Маринованные огурцы', name_kz: 'Тұздалған қияр', name_en: 'Pickled Cucumbers', img: 'img/pickled_cucumbers.webp', price: 1290 },
-      { name: 'Помидоры кимчи', name_kz: 'Кимчи қызанақ', name_en: 'Kimchi Tomatoes', price: 790 },
-      { name: 'Сет закусок', name_kz: 'Тіскебасар сеті', name_en: 'Appetizer Set', img: 'img/snack_set.webp', price: 2090 },
-      { name: 'Хрустящий кальмар', name_kz: 'Қытырлақ кальмар', name_en: 'Crispy Squid', desc: 'С соусом спайси', img: 'img/crispy_squid.webp', price: 1090 },
-      { name: 'Гедза с курицей', name_kz: 'Тауық гедзасы', name_en: 'Chicken Gyoza', img: 'img/gyoza.webp', price: 1800 },
-      { name: 'Гедза с уткой', name_kz: 'Үйрек гедзасы', name_en: 'Duck Gyoza', img: 'img/gyoza.webp', price: 1990 },
-      { name: 'Гедза с креветками', name_kz: 'Асшаян гедзасы', name_en: 'Shrimp Gyoza', img: 'img/gyoza.webp', price: 2290 },
-    ]
-  },
-  {
-    id: 'hot_appetizers', section: 'kitchen',
-    name: 'Горячие закуски', name_kz: 'Ыстық тіскебасарлар', name_en: 'Hot Appetizers',
-    items: [
-      { name: 'Боул Кацу', name_en: 'Katsu Bowl', price: 2790 },
-      { name: 'Кушияки с осьминогом', name_kz: 'Сегізаяқ кушияки', name_en: 'Octopus Kushiyaki', img: 'img/kushiyaki_octo.webp', price: 5490 },
-      { name: 'Покумпаб с креветками', name_kz: 'Асшаян покумпаб', name_en: 'Shrimp Pokeumbap', desc: 'Корейский жареный рис с овощами, яйцом и обжаренными креветками, кунжутное масло и соевый соус', img: 'img/pokeumbap.webp', price: 2290 },
-      { name: 'Покумпаб с курицей', name_kz: 'Тауық покумпаб', name_en: 'Chicken Pokeumbap', price: 2290 },
-      { name: 'Салат из осьминога с соусом юдзу', name_kz: 'Юдзу тұздығымен сегізаяқ салаты', name_en: 'Octopus Salad with Yuzu Sauce', img: 'img/octopus_salad.webp', price: 4690 },
-      { name: 'Спринг роллы с креветками', name_kz: 'Асшаян спринг ролл', name_en: 'Shrimp Spring Rolls', price: 2590 },
-      { name: 'Спринг роллы с курицей', name_kz: 'Тауық спринг ролл', name_en: 'Chicken Spring Rolls', price: 2590 },
-      { name: 'Трубочки с томленым мясом и сыром', name_kz: 'Ет пен ірімшік қосылған түтікшелер', name_en: 'Slow-Cooked Meat & Cheese Rolls', price: 4590 },
-      { name: 'Хрустящие креветки с апельсином', name_kz: 'Апельсинмен қытырлақ асшаян', name_en: 'Crispy Orange Shrimp', desc: 'Креветки в кляре с фирменным спайси-соусом и свежими кольцами апельсина', img: 'img/crispy_shrimp_orange.webp', price: 2990 },
-      { name: 'Хрустящие крылышки', name_kz: 'Қытырлақ қанаттар', name_en: 'Crispy Wings', img: 'img/wings.webp', price: 3590 },
-      { name: 'Чикен в азиатском соусе с сыром', name_kz: 'Азиялық тұздықтағы тауық еті', name_en: 'Chicken in Asian Sauce with Cheese', price: 2590 },
-      { name: 'Эби динамит', name_en: 'Ebi Dynamite', desc: 'Креветки, соус ким-чи, японский кляр', price: 2990 },
-      { name: 'Эноки жареные', name_kz: 'Қуырылған эноки', name_en: 'Fried Enoki', desc: 'Хрустящие жареные грибы эноки с пикантным острым соусом', img: 'img/enoki_fried.webp', price: 2290 },
-      { name: 'Эноки на воке', name_kz: 'Воктағы эноки', name_en: 'Wok Enoki', desc: 'Тонкие грибочки в остром соусе', img: 'img/enoki_wok.webp', price: 2290 },
-    ]
-  },
-  {
-    id: 'soups', section: 'kitchen',
-    name: 'Супы', name_kz: 'Сорпалар', name_en: 'Soups',
-    items: [
-      { name: 'Кукси', name_en: 'Kuksi', img: 'img/kuksi.webp', price: 2890 },
-      { name: 'Куриный суп детский', name_kz: 'Балаларға арналған тауық сорпасы', name_en: 'Kids Chicken Soup', price: 1890 },
-      { name: 'Лапша по-домашнему', name_kz: 'Үй кеспесі', name_en: 'Homestyle Noodle Soup', price: 1890 },
-      { name: 'Рамен с говядиной', name_kz: 'Сиыр еті рамен', name_en: 'Beef Ramen', price: 2990 },
-      { name: 'Рамен с креветками', name_kz: 'Асшаян рамен', name_en: 'Shrimp Ramen', price: 2990 },
-      { name: 'Рамен с курицей', name_kz: 'Тауық рамен', name_en: 'Chicken Ramen', img: 'img/ramen_chicken.webp', price: 2790 },
-      { name: 'Рамен сливочный с копченой говядиной и курицей', name_kz: 'Кілегейлі рамен', name_en: 'Creamy Ramen with Smoked Beef & Chicken', desc: 'Насыщенный бульон, нежная курица и ароматная копченая говядина на сливочной основе', img: 'img/ramen_creamy.webp', price: 3590 },
-      { name: 'Соте из морепродуктов', name_kz: 'Теңіз өнімдері соте', name_en: 'Seafood Saute', desc: 'Семга, мидии, креветки, осьминоги и вонголе в насыщенном сливочном соусе', img: 'img/seafood_saute.webp', price: 6290 },
-      { name: 'Суп из вон тона', name_kz: 'Вонтон сорпасы', name_en: 'Wonton Soup', img: 'img/wonton_soup.webp', price: 3590 },
-      { name: 'Суп с уткой', name_kz: 'Үйрек сорпасы', name_en: 'Duck Soup', img: 'img/duck_soup.webp', price: 2990 },
-      { name: 'Суп Том-кха', name_en: 'Tom Kha', desc: 'Насыщенный суп с куриным филе, картофелем и шпинатом, пряной пастой том-ям и ароматным сельдереем', img: 'img/tom_kha.webp', price: 2990 },
-      { name: 'Том ям', name_en: 'Tom Yum', desc: 'Тайский суп с пряно-кислым вкусом: креветки, шампиньоны, филе семги, лимонграсс, острый перец и кокосовое молоко', img: 'img/tom_yum.webp', price: 4690 },
-      { name: 'Том ям от Шефа', name_kz: 'Шефтен Том ям', name_en: "Chef's Tom Yum", desc: 'Гребешки, семга, осьминоги и креветки; подается с ароматным рисом', img: 'img/tom_yum_chef.webp', price: 5990 },
-      { name: 'Фо-бо', name_en: 'Pho Bo', desc: 'Лапша фо-бо, говядина, лимонграсс, листья лайма, кинза, имбирь', img: 'img/pho_bo.webp', price: 2890 },
-    ]
-  },
-  {
-    id: 'hot_dishes', section: 'kitchen',
-    name: 'Горячие блюда', name_kz: 'Ыстық тағамдар', name_en: 'Main Dishes',
-    items: [
-      { name: 'Mongolian Beef', desc: 'Вырезка, фирменный соус, маринованный рис, зеленый лук', img: 'img/mongolian.webp', price: 3990 },
-      { name: 'Бульгоги', name_en: 'Bulgogi', img: 'img/bulgogi.webp', price: 5590 },
-      { name: 'Вон-тон с креветками, семгой и стручковой фасолью', name_kz: 'Асшаян, семга және бұршақ қосылған вонтон', name_en: 'Wonton with Shrimp, Salmon & Green Beans', desc: 'Японское тесто, креветки, семга, соус унаги', img: 'img/wonton_shrimp.webp', price: 3890 },
-      { name: 'Вонтон с телятиной и тыквой', name_kz: 'Бұзау еті мен асқабақ вонтоны', name_en: 'Wonton with Veal & Pumpkin', desc: 'Нежное тесто с начинкой из телятины и тыквы на тыквенном пюре с кедровыми орехами, фета-кремом и острым паджан-соусом', img: 'img/wonton_veal.webp', price: 3390 },
-      { name: 'Дорадо в пергаменте', name_kz: 'Пергаменттегі дорадо', name_en: 'Dorado in Parchment', desc: 'Запечённая дорадо с черри, маслинами, чесноком и лаймом; подается с хрустящим хлебом и фирменным японским соусом', img: 'img/dorado_parchment.webp', price: 7190 },
-      { name: 'Жареный рамен с говядиной', name_kz: 'Сиыр етімен қуырылған рамен', name_en: 'Fried Ramen with Beef', desc: 'Сочная говядина с ароматной лапшой, пропитанной фирменным соусом', price: 3890 },
-      { name: 'Жареный рамен с креветками', name_kz: 'Асшаянмен қуырылған рамен', name_en: 'Fried Ramen with Shrimp', desc: 'Креветки, обжаренные до золотистой корочки, с ароматной лапшой и насыщенным соусом', price: 3890 },
-      { name: 'Жареный рамен с курицей', name_kz: 'Тауықпен қуырылған рамен', name_en: 'Fried Ramen with Chicken', img: 'img/fried_ramen_chicken.webp', price: 3390 },
-      { name: 'Креветки в кокосовом кари', name_kz: 'Кокос каридегі асшаян', name_en: 'Shrimp in Coconut Curry', desc: 'Креветки, кокосовое карри, маринованный рис', img: 'img/shrimp_curry.webp', price: 3990 },
-      { name: 'Кунг пао', name_en: 'Kung Pao', img: 'img/kung_pao.webp', price: 3290 },
-      { name: 'Кушияки', name_en: 'Kushiyaki', desc: 'Куриные шашлычки, маринованные огурцы, ким-чи, маринованный рис', img: 'img/kushiyaki.webp', price: 2490 },
-      { name: 'Медальоны в грибном соусе', name_kz: 'Саңырауқұлақ тұздығындағы медальондар', name_en: 'Medallions in Mushroom Sauce', desc: 'Вырезка, картофельное пюре, грибной соус, лук криспи', img: 'img/medallions_mushroom.webp', price: 5490 },
-      { name: 'Медальоны в сырном соусе с овощным рагу', name_kz: 'Ірімшік тұздығындағы медальондар', name_en: 'Medallions in Cheese Sauce with Vegetables', img: 'img/medallions_cheese.webp', price: 5490 },
-      { name: 'Острая жареная курица', name_kz: 'Ащы қуырылған тауық', name_en: 'Spicy Fried Chicken', desc: 'Бедро курицы в панировке с пряным чесноком и зеленым луком', img: 'img/spicy_chicken.webp', price: 3590 },
-      { name: 'Пампушки', name_en: 'Pampushki', desc: 'Тайские пампушки с мясом: сочное мясо и яркие овощи в пряном соевом соусе с кунжутом', img: 'img/pampushki.webp', price: 2890 },
-      { name: 'Поэлья с лангустинами', name_kz: 'Лангустинмен паэлья', name_en: 'Paella with Langoustines', img: 'img/paella.webp', price: 6490 },
-      { name: 'Чикенпай', name_en: 'Chicken Pie', img: 'img/chicken_pie.webp', price: 3490 },
-    ]
-  },
-  {
-    id: 'grill', section: 'kitchen',
-    name: 'Гриль хаус', name_kz: 'Гриль хаус', name_en: 'Grill House',
-    items: [
-      { name: 'Каре баранины', name_kz: 'Қозы каресі', name_en: 'Rack of Lamb', img: 'img/lamb_rack.webp', price: 5990 },
-      { name: 'Пеппер стейк', name_en: 'Pepper Steak', price: 6590 },
-      { name: 'Рибай Cheese из говядины', name_kz: 'Сиыр етінен Рибай Cheese', name_en: 'Beef Ribeye Cheese', desc: 'Стейк из рибая тонкими слайсами с соусом бульгоги и сливочно-сырной заливкой', img: 'img/ribeye_cheese.webp', price: 7490 },
-      { name: 'Рибай Cheese из конины', name_kz: 'Жылқы етінен Рибай Cheese', name_en: 'Horse Meat Ribeye Cheese', desc: 'Стейк из рибая тонкими слайсами с соусом бульгоги и сливочно-сырной заливкой', img: 'img/ribeye_cheese.webp', price: 7490 },
-      { name: 'Рибай стейк из говядины', name_kz: 'Сиыр етінен рибай стейк', name_en: 'Beef Ribeye Steak', price: 5990 },
-      { name: 'Рибай стейк из конины', name_kz: 'Жылқы етінен рибай стейк', name_en: 'Horse Meat Ribeye Steak', price: 5990 },
-      { name: 'Стейк томагавк Самурай', name_kz: 'Томагавк Самурай стейгі', name_en: 'Tomahawk Steak Samurai', img: 'img/tomahawk.webp', price: 10990 },
-      { name: 'Тибон стейк', name_en: 'T-Bone Steak', price: 5990 },
-    ]
-  },
-  {
-    id: 'fish', section: 'kitchen',
-    name: 'Рыба', name_kz: 'Балық', name_en: 'Fish',
-    items: [
-      { name: 'Дорадо на гриле', name_kz: 'Грильдегі дорадо', name_en: 'Grilled Dorado', price: 5890 },
-      { name: 'Семга на гриле', name_kz: 'Грильдегі семга', name_en: 'Grilled Salmon', price: 6490 },
-      { name: 'Сибас на гриле', name_kz: 'Грильдегі сибас', name_en: 'Grilled Sea Bass', price: 5850 },
-      { name: 'Форель на гриле', name_kz: 'Грильдегі форель', name_en: 'Grilled Trout', price: 4990 },
-    ]
-  },
-  {
-    id: 'rice_noodles', section: 'kitchen',
-    name: 'Рис и лапша', name_kz: 'Күріш пен кеспе', name_en: 'Rice & Noodles',
-    items: [
-      { name: 'Соба с говядиной', name_kz: 'Сиыр еті соба', name_en: 'Beef Soba', desc: 'Гречневая лапша, вырезка, овощи', price: 3490 },
-      { name: 'Соба с креветками', name_kz: 'Асшаян соба', name_en: 'Shrimp Soba', desc: 'Гречневая лапша, креветки, овощи', img: 'img/soba_shrimp.webp', price: 3390 },
-      { name: 'Соба с курицей', name_kz: 'Тауық соба', name_en: 'Chicken Soba', desc: 'Гречневая лапша, куриное филе, овощи', img: 'img/soba_chicken.webp', price: 2990 },
-      { name: 'Тяхан с говядиной', name_kz: 'Сиыр еті тяхан', name_en: 'Beef Chahan', desc: 'Рис, овощи, вырезка', img: 'img/chahan_beef.webp', price: 3290 },
-      { name: 'Тяхан с креветками', name_kz: 'Асшаян тяхан', name_en: 'Shrimp Chahan', desc: 'Рис, овощи, креветки', img: 'img/chahan_shrimp.webp', price: 3390 },
-      { name: 'Тяхан с курицей', name_kz: 'Тауық тяхан', name_en: 'Chicken Chahan', desc: 'Рис, овощи, куриное филе', price: 2990 },
-      { name: 'Удон с говядиной', name_kz: 'Сиыр еті удон', name_en: 'Beef Udon', desc: 'Пшеничная лапша, вырезка, овощи', price: 3490 },
-      { name: 'Удон с креветками', name_kz: 'Асшаян удон', name_en: 'Shrimp Udon', desc: 'Пшеничная лапша, креветки, овощи', price: 3390 },
-      { name: 'Удон с курицей', name_kz: 'Тауық удон', name_en: 'Chicken Udon', desc: 'Пшеничная лапша, куриное филе, овощи', img: 'img/udon_chicken.webp', price: 2990 },
-    ]
-  },
-  {
-    id: 'wok', section: 'kitchen',
-    name: 'Вок', name_kz: 'Вок', name_en: 'Wok',
-    items: [
-      { name: 'Жаровня с говядиной', name_kz: 'Сиыр етімен жаровня', name_en: 'Beef Wok', img: 'img/zharovnya_beef.webp', price: 4590 },
-      { name: 'Жаровня с креветками', name_kz: 'Асшаянмен жаровня', name_en: 'Shrimp Wok', img: 'img/zharovnya_shrimp.webp', price: 3490 },
-      { name: 'Жаровня с курицей', name_kz: 'Тауықпен жаровня', name_en: 'Chicken Wok', img: 'img/zharovnya_chicken.webp', price: 2490 },
-    ]
-  },
-  {
-    id: 'sets', section: 'kitchen',
-    name: 'Сеты', name_kz: 'Сеттер', name_en: 'Sets',
-    items: [
-      { name: 'Сет Fudzi', name_kz: 'Fudzi сеті', name_en: 'Fudzi Set', desc: 'Филадельфия, канада, калифорния hot, унаги темпура', price: 10900 },
-      { name: 'Сет Izakaya', name_kz: 'Izakaya сеті', name_en: 'Izakaya Set', desc: 'Филадельфия, канада, калифорния, ясай, радуга, сяке маки, унаги темпура, чиз эби, мураками, каппа маки, унаги маки, эби маки, сяке нигири, унаги нигири', price: 26990 },
-      { name: 'Сет запеченный', name_kz: 'Пісірілген сет', name_en: 'Baked Set', desc: 'Филадельфия хот 8 шт, кунжут хот 8 шт, калифорния хот 8 шт, цезарь хот 8 шт', img: 'img/set_baked.webp', price: 11900 },
-      { name: 'Сет на двоих', name_kz: 'Екі адамға сет', name_en: 'Set for Two', desc: 'Филадельфия классик 8 шт, сяке темпура 8 шт, каппа маки 8 шт, сяке маки 8 шт', img: 'img/set_for_two.webp', price: 9590 },
-      { name: 'Сет острый', name_kz: 'Ащы сет', name_en: 'Spicy Set', desc: 'Острый тунец ролл, острый лосось ролл, гунканы: тунец, сёмга, угорь, креветка', img: 'img/set_spicy.webp', price: 9590 },
-      { name: 'Сет Сакура', name_kz: 'Сакура сеті', name_en: 'Sakura Set', desc: 'Бонито, калифорния, филадельфия, америка, эби темпура', price: 12900 },
-      { name: 'Суши сет от шефа', name_kz: 'Шефтен суши сет', name_en: "Chef's Sushi Set", desc: '8 шт: тунец Bigeye, опаленный сибас, лосось, гребешок, авокадо, угорь, креветка, фаланга краба', img: 'img/chef_sushi_set.webp', price: 6500 },
-    ]
-  },
-  {
-    id: 'rolls', section: 'kitchen',
-    name: 'Роллы', name_kz: 'Роллдар', name_en: 'Rolls',
-    items: [
-      { name: 'Бонито роллы', name_en: 'Bonito Roll', desc: 'Угорь, огурец, сливочный сыр, стружка тунца', img: 'img/roll_bonito.webp', price: 2490 },
-      { name: 'Вегетарианский ролл', name_kz: 'Вегетариандық ролл', name_en: 'Vegetarian Roll', desc: 'Обжаренные в темпуре паприка, цукини и лук-порей', img: 'img/roll_veg.webp', price: 1990 },
-      { name: 'Дракон ролл', name_en: 'Dragon Roll', desc: 'Креветки, угорь, огурец, сливочный сыр, унаги соус, жареный лук', img: 'img/roll_dragon.webp', price: 3690 },
-      { name: 'Дуэт роллы', name_en: 'Duet Roll', desc: '4 шт Филадельфия с огурцом, 4 шт Канада с угрем', img: 'img/roll_duet.webp', price: 3590 },
-      { name: 'Калифорния Hot роллы', name_en: 'California Hot Roll', price: 2290 },
-      { name: 'Калифорния роллы', name_en: 'California Roll', desc: 'Краб, авокадо, огурец, тобико', img: 'img/roll_california.webp', price: 2290 },
-      { name: 'Калифорния с лососем роллы', name_kz: 'Лосось қосылған Калифорния', name_en: 'California Salmon Roll', desc: 'Лосось, авокадо, огурец, тобико', img: 'img/roll_cal_salmon.webp', price: 2990 },
-      { name: 'Калифорния с угрем роллы', name_kz: 'Жыланбалық қосылған Калифорния', name_en: 'California Eel Roll', desc: 'Угорь, авокадо, огурец, тобико', img: 'img/roll_cal_eel.webp', price: 3390 },
-      { name: 'Канада роллы', name_en: 'Canada Roll', desc: 'Копченый угорь, лосось, унаги соус', img: 'img/roll_canada.webp', price: 3590 },
-      { name: 'Кунжут Hot роллы', name_kz: 'Күнжіт Hot ролл', name_en: 'Sesame Hot Roll', price: 2490 },
-      { name: 'Мураками роллы', name_en: 'Murakami Roll', price: 2790 },
-      { name: 'Острый лосось роллы', name_kz: 'Ащы лосось ролл', name_en: 'Spicy Salmon Roll', desc: 'Лосось, авокадо, огурец, тобико, спайси соус', img: 'img/roll_spicy_salmon.webp', price: 2890 },
-      { name: 'Острый тунец роллы', name_kz: 'Ащы тунец ролл', name_en: 'Spicy Tuna Roll', desc: 'Тунец, тобико, авокадо, огурец, спайси соус', img: 'img/roll_spicy_tuna.webp', price: 2990 },
-      { name: 'Радуга роллы', name_kz: 'Кемпірқосақ ролл', name_en: 'Rainbow Roll', price: 2290 },
-      { name: 'Филадельфия роллы', name_en: 'Philadelphia Roll', desc: 'Лосось, авокадо, красная икра, огурец, сливочный сыр', img: 'img/roll_philadelphia.webp', price: 3390 },
-      { name: 'Филадельфия с креветкой и соусом манго', name_kz: 'Асшаян және манго тұздығымен Филадельфия', name_en: 'Philadelphia with Shrimp & Mango Sauce', desc: 'Сливочный сыр, лосось, авокадо, огурцы, креветка, соус манго', img: 'img/roll_phil_mango.webp', price: 3890 },
-      { name: 'Филадельфия хот роллы', name_en: 'Philadelphia Hot Roll', desc: 'Лосось, угорь, авокадо, тобико', img: 'img/roll_phil_hot.webp', price: 3590 },
-      { name: 'Цезарь Hot роллы', name_en: 'Caesar Hot Roll', price: 3290 },
-      { name: 'Чиз эби роллы', name_en: 'Cheese Ebi Roll', price: 2190 },
-      { name: 'Чикен дон роллы', name_en: 'Chicken Don Roll', desc: 'Сливочный сыр Cremette, курица, огурец, лук фри, соус унаги, рис, нори', img: 'img/roll_chicken_don.webp', price: 2290 },
-      { name: 'Ролл с креветкой темпура и крабом', name_kz: 'Темпура асшаян және краб ролл', name_en: 'Shrimp Tempura & Crab Roll', img: 'img/roll_tempura_crab.webp', price: 3390 },
-    ]
-  },
-  {
-    id: 'tempura_rolls', section: 'kitchen',
-    name: 'Темпура роллы', name_kz: 'Темпура роллдар', name_en: 'Tempura Rolls',
-    items: [
-      { name: 'Америка темпура', name_en: 'America Tempura', price: 2690 },
-      { name: 'Сакура темпура', name_en: 'Sakura Tempura', desc: 'Сливочный сыр, авокадо, лосось, соус кимчи', img: 'img/sakura_tempura.webp', price: 2690 },
-      { name: 'Унаги темпура', name_en: 'Unagi Tempura', desc: 'Угорь, сливочный сыр, огурец, унаги соус', img: 'img/unagi_tempura.webp', price: 3290 },
-      { name: 'Эби темпура', name_en: 'Ebi Tempura', desc: 'Креветки, огурец, спайси соус, тобико, сливочный сыр', img: 'img/ebi_tempura.webp', price: 3290 },
-    ]
-  },
-  {
-    id: 'warm_rolls', section: 'kitchen',
-    name: 'Теплые роллы', name_kz: 'Жылы роллдар', name_en: 'Baked Rolls',
-    items: [
-      { name: 'Запеченный ролл с крабом', name_kz: 'Краб қосылған пісірілген ролл', name_en: 'Baked Crab Roll', desc: 'Краб, авокадо, сырный соус', img: 'img/baked_crab_roll.webp', price: 1790 },
-      { name: 'Запеченный ролл с лососем', name_kz: 'Лосось қосылған пісірілген ролл', name_en: 'Baked Salmon Roll', desc: 'Лосось, спайси соус, огурец, тобико, сырный соус', img: 'img/baked_salmon_roll.webp', price: 2690 },
-      { name: 'Запеченный ролл с угрем', name_kz: 'Жыланбалық қосылған пісірілген ролл', name_en: 'Baked Eel Roll', desc: 'Угорь, авокадо, унаги соус, лук фри, сырный соус', img: 'img/baked_eel_roll.webp', price: 2890 },
-    ]
-  },
-  {
-    id: 'hosomaki', section: 'kitchen',
-    name: 'Хосомаки', name_kz: 'Хосомаки', name_en: 'Hosomaki',
-    items: [
-      { name: 'Авокадо кунжут маки', name_kz: 'Авокадо күнжіт маки', name_en: 'Avocado Sesame Maki', img: 'img/maki_avocado.webp', price: 1190 },
-      { name: 'Лосось маки', name_en: 'Salmon Maki', img: 'img/maki_salmon.webp', price: 1300 },
-      { name: 'Огурец кунжут маки', name_kz: 'Қияр күнжіт маки', name_en: 'Cucumber Sesame Maki', img: 'img/maki_cucumber.webp', price: 890 },
-      { name: 'Угорь маки', name_kz: 'Жыланбалық маки', name_en: 'Eel Maki', img: 'img/maki_eel.webp', price: 1790 },
-    ]
-  },
-  {
-    id: 'nigiri', section: 'kitchen',
-    name: 'Нигири', name_kz: 'Нигири', name_en: 'Nigiri',
-    subtitle: '1 шт',
-    items: [
-      { name: 'Креветка нигири', name_kz: 'Асшаян нигири', name_en: 'Shrimp Nigiri', img: 'img/nigiri_shrimp.webp', price: 790 },
-      { name: 'Лосось нигири', name_en: 'Salmon Nigiri', img: 'img/nigiri_salmon.webp', price: 790 },
-      { name: 'Тунец нигири', name_en: 'Tuna Nigiri', img: 'img/nigiri_tuna.webp', price: 990 },
-      { name: 'Угорь нигири', name_kz: 'Жыланбалық нигири', name_en: 'Eel Nigiri', img: 'img/nigiri_eel.webp', price: 790 },
-      { name: 'Гребешок нигири', name_kz: 'Гребешок нигири', name_en: 'Scallop Nigiri', img: 'img/nigiri_scallop.webp', price: 1090 },
-      { name: 'Краб нигири', name_en: 'Crab Nigiri', img: 'img/nigiri_crab.webp', price: 690 },
-    ]
-  },
-  {
-    id: 'sashimi', section: 'kitchen',
-    name: 'Сашими', name_kz: 'Сашими', name_en: 'Sashimi',
-    items: [
-      { name: 'Сашими лосось', name_en: 'Salmon Sashimi', img: 'img/sashimi_salmon.webp', price: 1890 },
-      { name: 'Сашими тунец', name_en: 'Tuna Sashimi', img: 'img/sashimi_tuna.webp', price: 1990 },
-      { name: 'Сашими угорь', name_kz: 'Жыланбалық сашими', name_en: 'Eel Sashimi', img: 'img/sashimi_eel.webp', price: 1990 },
-      { name: 'Сашими гребешок', name_en: 'Scallop Sashimi', img: 'img/sashimi_scallop.webp', price: 2200 },
-      { name: 'Сашими краб', name_en: 'Crab Sashimi', img: 'img/sashimi_crab.webp', price: 2200 },
-    ]
-  },
-  {
-    id: 'bento', section: 'kitchen',
-    name: 'Бенто', name_kz: 'Бенто', name_en: 'Bento',
-    items: [
-      { name: 'Бенто ланч 1', name_en: 'Bento Lunch 1', price: 3490 },
-      { name: 'Бенто ланч 2', name_en: 'Bento Lunch 2', price: 3490 },
-      { name: 'Бенто ланч 3', name_en: 'Bento Lunch 3', price: 3490 },
-    ]
-  },
-  {
-    id: 'garnish', section: 'kitchen',
-    name: 'Гарниры', name_kz: 'Гарнирлер', name_en: 'Side Dishes',
-    items: [
-      { name: 'Картофель фри', name_kz: 'Фри картобы', name_en: 'French Fries', price: 990 },
-      { name: 'Картофельные дольки', name_kz: 'Картоп бөліктері', name_en: 'Potato Wedges', price: 990 },
-      { name: 'Овощи на гриле', name_kz: 'Грильдегі көкөністер', name_en: 'Grilled Vegetables', price: 1490 },
-      { name: 'Пюре картофельное', name_kz: 'Картоп пюресі', name_en: 'Mashed Potatoes', price: 790 },
-      { name: 'Рис', name_kz: 'Күріш', name_en: 'Rice', price: 790 },
-    ]
-  },
-  {
-    id: 'bakery', section: 'kitchen',
-    name: 'Выпечка', name_kz: 'Нан өнімдері', name_en: 'Bakery',
-    items: [
-      { name: 'Хлебная корзина', name_kz: 'Нан себеті', name_en: 'Bread Basket', img: 'img/bread_basket.webp', price: 1290 },
-      { name: 'Хлебная корзина 0,5', name_kz: 'Нан себеті 0,5', name_en: 'Bread Basket ½', price: 490 },
-      { name: 'Чесночный хлеб', name_kz: 'Сарымсақ наны', name_en: 'Garlic Bread', price: 890 },
-    ]
-  },
-  {
-    id: 'kids', section: 'kitchen',
-    name: 'Детское меню', name_kz: 'Балалар мәзірі', name_en: 'Kids Menu',
-    items: [
-      { name: 'Картофельно-сырные шарики', name_kz: 'Картоп-ірімшік шариктері', name_en: 'Potato Cheese Balls', price: 900 },
-      { name: 'Клаб сендвич с курицей', name_kz: 'Тауық клаб-сэндвич', name_en: 'Chicken Club Sandwich', price: 1200 },
-      { name: 'Котлета говяжья с пюре', name_kz: 'Пюремен сиыр котлеті', name_en: 'Beef Cutlet with Mash', price: 2590 },
-      { name: 'Котлета говяжья с рисом', name_kz: 'Күрішпен сиыр котлеті', name_en: 'Beef Cutlet with Rice', price: 2590 },
-      { name: 'Куриные котлеты с пюре', name_kz: 'Пюремен тауық котлеті', name_en: 'Chicken Cutlets with Mash', price: 1590 },
-      { name: 'Куриные котлеты с рисом', name_kz: 'Күрішпен тауық котлеті', name_en: 'Chicken Cutlets with Rice', price: 1590 },
-      { name: 'Наггетсы', name_kz: 'Наггетс', name_en: 'Nuggets', price: 1200 },
-      { name: 'Паста с куриным филе', name_kz: 'Тауық етті паста', name_en: 'Pasta with Chicken', price: 1390 },
-    ]
-  },
-  {
-    id: 'desserts', section: 'kitchen',
-    name: 'Десерты', name_kz: 'Десерттер', name_en: 'Desserts',
-    items: [
-      { name: 'Авторский тирамису', name_kz: 'Авторлық тирамису', name_en: 'Signature Tiramisu', img: 'img/tiramisu.webp', price: 2890 },
-      { name: 'Банановый торт', name_kz: 'Банан торты', name_en: 'Banana Cake', img: 'img/banana_cake.webp', price: 2090 },
-      { name: 'Брауни', name_en: 'Brownie', img: 'img/brownie.webp', price: 1990 },
-      { name: 'Десерт Павлова с черничным кремом', name_kz: 'Көкжидек кремді Павлова', name_en: 'Pavlova with Blueberry Cream', img: 'img/pavlova.webp', price: 2490 },
-      { name: 'Каскад клубничный', name_kz: 'Құлпынай каскады', name_en: 'Strawberry Cascade', img: 'img/cascade_strawberry.webp', price: 3290 },
-      { name: 'Каскад фисташковый', name_kz: 'Піста каскады', name_en: 'Pistachio Cascade', price: 3290 },
-      { name: 'Медовик', name_kz: 'Бал торты', name_en: 'Honey Cake', price: 2390 },
-      { name: 'Мороженое с шоколадом и грецким орехом', name_kz: 'Шоколад пен жаңғақ қосылған балмұздақ', name_en: 'Ice Cream with Chocolate & Walnuts', price: 1990 },
-      { name: 'Моти', name_en: 'Mochi', price: 1790 },
-      { name: 'Наполеон', name_en: 'Napoleon', img: 'img/napoleon.webp', price: 2090 },
-      { name: 'Фисташковый рулет', name_kz: 'Піста рулеті', name_en: 'Pistachio Roll', price: 2990 },
-      { name: 'Фисташковый торт с малиной', name_kz: 'Таңқурай қосылған піста торты', name_en: 'Pistachio Raspberry Cake', img: 'img/pistachio_cake.webp', price: 2590 },
-      { name: 'Чизкейк испанский', name_kz: 'Испан чизкейгі', name_en: 'Basque Cheesecake', price: 2590 },
-      { name: 'Чизкейк Орео', name_kz: 'Орео чизкейгі', name_en: 'Oreo Cheesecake', img: 'img/oreo_cheesecake.webp', price: 2590 },
-      { name: 'Японский чизкейк', name_kz: 'Жапон чизкейгі', name_en: 'Japanese Cheesecake', img: 'img/japan_cheesecake.webp', price: 1590 },
-    ]
-  },
-  {
-    id: 'tea_add', section: 'kitchen',
-    name: 'К чаю', name_kz: 'Шайға қосымша', name_en: 'For Tea',
-    items: [
-      { name: 'Лимон', name_kz: 'Лимон', name_en: 'Lemon', price: 600 },
-      { name: 'Мед', name_kz: 'Бал', name_en: 'Honey', price: 600 },
-      { name: 'Молоко', name_kz: 'Сүт', name_en: 'Milk', price: 600 },
-      { name: 'Шоколад', name_kz: 'Шоколад', name_en: 'Chocolate', price: 1890 },
-    ]
-  },
-  {
-    id: 'beer_snacks', section: 'kitchen',
-    name: 'Закуски к пиву', name_kz: 'Сыраға тіскебасар', name_en: 'Beer Snacks',
-    items: [
-      { name: 'Арахис', name_kz: 'Жержаңғақ', name_en: 'Peanuts', price: 690 },
-      { name: 'Курт', name_kz: 'Құрт', name_en: 'Kurt', price: 790 },
-      { name: 'Фисташки', name_kz: 'Піста', name_en: 'Pistachios', price: 1290 },
-      { name: 'Чечил', name_kz: 'Шешіл ірімшігі', name_en: 'Chechil Cheese', price: 990 },
-      { name: 'Чипсы Pringles', name_en: 'Pringles', price: 990 },
-    ]
-  },
-  {
-    id: 'sauces', section: 'kitchen',
-    name: 'Соусы', name_kz: 'Тұздықтар', name_en: 'Sauces',
-    items: [
-      { name: 'Барбекю', name_en: 'BBQ', price: 390 },
-      { name: 'Кетчуп', name_en: 'Ketchup', price: 490 },
-      { name: 'Свит чили', name_en: 'Sweet Chili', price: 490 },
-      { name: 'Соя', name_kz: 'Соя тұздығы', name_en: 'Soy Sauce', price: 290 },
-      { name: 'Спайси соус', name_en: 'Spicy Sauce', price: 490 },
-      { name: 'Сырный соус', name_kz: 'Ірімшік тұздығы', name_en: 'Cheese Sauce', price: 490 },
-      { name: 'Тар-тар', name_en: 'Tartar Sauce', price: 490 },
-    ]
-  },
-  {
-    id: 'extras', section: 'kitchen',
-    name: 'Допы', name_kz: 'Қосымшалар', name_en: 'Extras',
-    items: [
-      { name: 'Банан', name_kz: 'Банан', name_en: 'Banana', price: 390 },
-      { name: 'Васаби 50 г', name_en: 'Wasabi 50g', price: 500 },
-      { name: 'Имбирь маринованный 50 г', name_kz: 'Тұздалған зімбір 50 г', name_en: 'Pickled Ginger 50g', price: 500 },
-      { name: 'Куриное филе 50 г', name_kz: 'Тауық филесі 50 г', name_en: 'Chicken Fillet 50g', price: 500 },
-      { name: 'Огурцы 100 г', name_kz: 'Қияр 100 г', name_en: 'Cucumbers 100g', price: 500 },
-      { name: 'Пармезан 100 г', name_en: 'Parmesan 100g', price: 2000 },
-      { name: 'Перец чили 25 г', name_kz: 'Чили бұрышы 25 г', name_en: 'Chili Pepper 25g', price: 500 },
-      { name: 'Помидор 100 г', name_kz: 'Қызанақ 100 г', name_en: 'Tomato 100g', price: 500 },
-      { name: 'Шрирача 50 г', name_en: 'Sriracha 50g', price: 600 },
-      { name: 'Ягоды сезонные', name_kz: 'Маусымдық жидектер', name_en: 'Seasonal Berries', price: 990 },
-    ]
-  },
-  {
-    id: 'banquet', section: 'kitchen',
-    name: 'Банкетные блюда', name_kz: 'Банкет тағамдары', name_en: 'Banquet Dishes',
-    items: [
-      { name: 'Банкетное блюдо Izakaya', name_kz: 'Izakaya банкет тағамы', name_en: 'Izakaya Banquet Platter', desc: 'Баранья рулька и каре ягненка, мини-шашлычки из курицы и говядины, запечённые овощи и тыква, баклажаны, греческий салат, французский багет и фирменные соусы', price: 37990 },
-      { name: 'Гриль микс мясной', name_kz: 'Ет гриль миксі', name_en: 'Meat Grill Mix', desc: 'Сочная курица, томленая баранья рулька, стейки рибай и тибон, гриль-овощи, картофельные дольки, костный мозг, цыплёнок табака, французский багет, соус деми-глас', img: 'img/meat_grill_mix.webp', price: 34990 },
-      { name: 'Жареный рис с морепродуктами', name_kz: 'Теңіз өнімдерімен қуырылған күріш', name_en: 'Fried Rice with Seafood', img: 'img/fried_rice_seafood.webp', price: 20990 },
-      { name: 'Куырдак с говядиной', name_kz: 'Сиыр етінен қуырдақ', name_en: 'Beef Kuyrdak', price: 37990 },
-      { name: 'Рыбный гриль микс', name_kz: 'Балық гриль миксі', name_en: 'Fish Grill Mix', desc: 'Дорадо, сибас, форель, семга, креветки, картофельные дольки, овощи на гриле', img: 'img/fish_grill_mix.webp', price: 33390 },
-    ]
-  },
-  // ── БАР ──
-  {
-    id: 'wine', section: 'bar',
-    name: 'Вино', name_kz: 'Шарап', name_en: 'Wine',
-    subtitle: '750ml',
-    items: [
-      { name: 'Villa Antinori Toscana Rosso', name_kz: 'Villa Antinori Toscana Rosso', name_en: 'Villa Antinori Toscana Rosso', desc: 'красное сухое', price: 32990 },
-      { name: 'Villa Antinori Toscana Bianco', name_kz: 'Villa Antinori Toscana Bianco', name_en: 'Villa Antinori Toscana Bianco', desc: 'белое сухое', price: 19900 },
-      { name: 'Santa Cristina Chianti', name_kz: 'Santa Cristina Chianti', name_en: 'Santa Cristina Chianti', desc: 'красное сухое', price: 19890 },
-      { name: 'Santa Cristina Giardino Rosata', name_kz: 'Santa Cristina Giardino Rosata', name_en: 'Santa Cristina Giardino Rosata', desc: 'розовое сухое', price: 19890 },
-      { name: 'Don Simon Sauvignon Blanc', name_kz: 'Don Simon Sauvignon Blanc', name_en: 'Don Simon Sauvignon Blanc', desc: 'белое сухое', price: 7590 },
-      { name: 'Don Simon Cabernet Sauvignon', name_kz: 'Don Simon Cabernet Sauvignon', name_en: 'Don Simon Cabernet Sauvignon', desc: 'красное сухое', price: 7590 },
-      { name: "Jacob's Creek Classic Chardonnay", name_kz: "Jacob's Creek Classic Chardonnay", name_en: "Jacob's Creek Classic Chardonnay", desc: 'белое сухое', price: 11990 },
-      { name: "Jacob's Creek Shiraz Cabernet", name_kz: "Jacob's Creek Shiraz Cabernet", name_en: "Jacob's Creek Shiraz Cabernet", desc: 'красное сухое', price: 11990 },
-    ]
-  },
-  {
-    id: 'wine_glass', section: 'bar',
-    name: 'Вино по бокалам', name_kz: 'Бокалмен шарап', name_en: 'Wine by glass',
-    subtitle: '150ml',
-    items: [
-      { name: 'Villa Antinori Toscana Rosso', name_kz: 'Villa Antinori Toscana Rosso', name_en: 'Villa Antinori Toscana Rosso', desc: 'красное сухое', price: 6990 },
-      { name: 'Villa Antinori Toscana Bianco', name_kz: 'Villa Antinori Toscana Bianco', name_en: 'Villa Antinori Toscana Bianco', desc: 'белое сухое', price: 3990 },
-      { name: 'Santa Cristina Giardino Rosata', name_kz: 'Santa Cristina Giardino Rosata', name_en: 'Santa Cristina Giardino Rosata', desc: 'розовое вино', price: 4490 },
-      { name: 'Kabuki', name_kz: 'Kabuki', name_en: 'Kabuki', price: 1490 },
-    ]
-  },
-  {
-    id: 'sparkling', section: 'bar',
-    name: 'Игристые вина', name_kz: 'Көпіршікті шараптар', name_en: 'Sparkling wines',
-    subtitle: '750ml',
-    items: [
-      { name: 'Martini Asti', name_kz: 'Martini Asti', name_en: 'Martini Asti', price: 15790 },
-      { name: 'Martini Prosecco', name_kz: 'Martini Prosecco', name_en: 'Martini Prosecco', price: 15790 },
-      { name: 'Abrau Durso', name_kz: 'Abrau Durso', name_en: 'Abrau Durso', price: 7490 },
-      { name: "Jacob's Creek Sparkling Moscato", name_kz: "Jacob's Creek Sparkling Moscato", name_en: "Jacob's Creek Sparkling Moscato", price: 13290 },
-      { name: 'Campo Viejo Cava Brut Reserva', name_kz: 'Campo Viejo Cava Brut Reserva', name_en: 'Campo Viejo Cava Brut Reserva', price: 14790 },
-      { name: 'Moët & Chandon', name_kz: 'Moët & Chandon', name_en: 'Moët & Chandon', price: 68990 },
-    ]
-  },
-  {
-    id: 'beer', section: 'bar',
-    name: 'Пиво бутылочное', name_kz: 'Бөтелке сыра', name_en: 'Bottled beer',
-    subtitle: '330ml',
-    items: [
-      { name: 'Peroni Nastro Azzurro', price: 2190 },
-      { name: 'Corona Extra', price: 2990 },
-      { name: 'Tsingtao', price: 2190 },
-      { name: 'Tsingtao Alcohol Free', name_kz: 'Tsingtao Alcohol Free', name_en: 'Tsingtao Alcohol Free', desc: 'безалкогольное', price: 2190 },
-      { name: 'Tiger', price: 1590 },
-      { name: 'Miller', price: 1590 },
-      { name: 'Heineken', price: 1890 },
-      { name: 'Asahi Super Dry Japan', price: 2190 },
-    ]
-  },
-  {
-    id: 'cocktails_na', section: 'bar',
-    name: 'Безалкогольные коктейли', name_kz: 'Алкогольсыз коктейлдер', name_en: 'Non-alcoholic cocktails',
-    items: [
-      { name: 'Tequila Sunrise', price: 1090 },
-      { name: 'Весенний Пунш', name_kz: 'Көктемгі пунш', name_en: 'Spring Punch', price: 1090 },
-      { name: 'Гавайи', name_kz: 'Гавайи', name_en: 'Hawaii', price: 1790 },
-      { name: 'Мохито Энерджи', name_kz: 'Мохито Энерджи', name_en: 'Mojito Energy', price: 1990 },
-      { name: 'Raspberry Sunrise', price: 1290 },
-      { name: 'Tropical Paradise', price: 1090 },
-      { name: 'Purple Rain', price: 1490 },
-      { name: 'Izakaya', price: 1390 },
-      { name: 'Мохито', name_kz: 'Мохито', name_en: 'Mojito', price: 1490 },
-      { name: 'Тихий Океан', name_kz: 'Тыныш Мұхит', name_en: 'Quiet Ocean', price: 1390 },
-    ]
-  },
-  {
-    id: 'cocktails', section: 'bar',
-    name: 'Алкогольные коктейли', name_kz: 'Алкогольдік коктейлдер', name_en: 'Alcoholic cocktails',
-    items: [
-      { name: 'Aperol Spritz', price: 3290 },
-      { name: 'Cosmopolitan', price: 2090 },
-      { name: 'Gin Fizz Twist', price: 2390 },
-      { name: 'Gin Tonic', name_kz: 'Джин Тоник', name_en: 'Gin Tonic', price: 2390 },
-      { name: 'Izakaya', price: 2890 },
-      { name: 'Long Island Ice Tea', price: 2890 },
-      { name: 'Mai Tai', price: 1990 },
-      { name: 'Margarita', price: 2190 },
-      { name: 'Negroni', price: 2290 },
-      { name: 'Pink Strawberry Sour', price: 2090 },
-      { name: 'Sex on the Beach', price: 1390 },
-      { name: 'Tequila Sunrise', price: 1890 },
-      { name: 'Whiskey Sour', price: 2290 },
-      { name: 'Голубая Лагуна', name_kz: 'Көк Лагуна', name_en: 'Blue Lagoon', price: 2490 },
-      { name: 'Bacardi Daiquiri', price: 1490 },
-      { name: 'Bacardi Mojito', price: 1590 },
-      { name: 'Bombay Tonic', price: 2490 },
-      { name: 'Martini Fiero & Tonic', price: 2790 },
-      { name: 'Highball', price: 2690 },
-    ]
-  },
-  {
-    id: 'shots', section: 'bar',
-    name: 'Шоты', name_kz: 'Шоттар', name_en: 'Shots',
-    items: [
-      { name: 'B-52', price: 2290 },
-      { name: 'B-53', price: 2490 },
-      { name: 'Hiroshima', price: 2290 },
-      { name: 'Горящий Ламборгини', name_kz: 'Жанып тұрған Ламборгини', name_en: 'Burning Lamborghini', price: 3790 },
-      { name: 'Медуза', name_kz: 'Медуза', name_en: 'Medusa', price: 1790 },
-      { name: 'Опухоль Мозга', name_kz: 'Ми ісігі', name_en: 'Brain Hemorrhage', price: 1790 },
-    ]
-  },
-  {
-    id: 'sake', section: 'bar',
-    name: 'Саке Япония', name_kz: 'Жапония сакесі', name_en: 'Japanese Sake',
-    subtitle: '150ml',
-    items: [
-      { name: 'Choya', price: 4790 },
-      { name: 'Choya Silver Red', price: 4690 },
-      { name: 'Choya Dry', price: 3990 },
-      { name: 'Matsui Blended The San-In', price: 3690 },
-      { name: 'Matsui Blended The Tottori', price: 3690 },
-    ]
-  },
-  {
-    id: 'whisky_japan', section: 'bar',
-    name: 'Виски Япония', name_kz: 'Жапония вискісі', name_en: 'Japanese Whisky',
-    subtitle: '50ml',
-    items: [
-      { name: 'The San-In', price: 3690 },
-      { name: 'The Tottori', price: 4190 },
-    ]
-  },
-  {
-    id: 'whisky_single', section: 'bar',
-    name: 'Односолодовый виски', name_kz: 'Бір солодты виски', name_en: 'Single Malt Whisky',
-    subtitle: '50ml',
-    items: [
-      { name: 'The Glenlivet Founders Reserve', price: 4190 },
-      { name: 'The Glenlivet "Excellence" 12Y.O.', price: 4390 },
-      { name: 'Aberfieldy 12Y.O', price: 3290 },
-      { name: 'Macallan 12.YO 700ML', price: 110990 },
-    ]
-  },
-  {
-    id: 'whisky_scotch', section: 'bar',
-    name: 'Шотландский виски', name_kz: 'Шотландия вискісі', name_en: 'Scotch Whisky',
-    subtitle: '50ml',
-    items: [
-      { name: "Ballantine's Finest", price: 1890 },
-      { name: "Ballantine's Passion", price: 1490 },
-      { name: 'Chivas Regal 12Y.O.', price: 3590 },
-      { name: 'Chivas Regal 18Y.O.', price: 6190 },
-      { name: "Dewar's White Label", price: 2190 },
-      { name: "Dewar's Caribean 8Y.O.", price: 2290 },
-      { name: "Dewar's Japanese 8Y.O.", price: 2290 },
-      { name: "Dewar's Portuguese 8Y.O.", price: 2290 },
-      { name: "William Lawson's", price: 1890 },
-      { name: 'William Lawsons Super Spiced', price: 1990 },
-    ]
-  },
-  {
-    id: 'jameson', section: 'bar',
-    name: 'Jameson Family', name_kz: 'Jameson Family', name_en: 'Jameson Family',
-    subtitle: '50ml',
-    items: [
-      { name: 'Jameson Original', price: 2290 },
-      { name: 'Jameson Black Barrel', price: 2890 },
-      { name: 'Jameson Orange', price: 2190 },
-      { name: 'Jameson Crested', price: 2890 },
-    ]
-  },
-  {
-    id: 'bourbon', section: 'bar',
-    name: 'Бурбон', name_kz: 'Бурбон', name_en: 'Bourbon',
-    subtitle: '50ml',
-    items: [
-      { name: 'Four Roses', price: 1990 },
-    ]
-  },
-  {
-    id: 'cognac_fr', section: 'bar',
-    name: 'Французский коньяк', name_kz: 'Француз коньягы', name_en: 'French Cognac',
-    subtitle: '50ml',
-    items: [
-      { name: 'Hennessy V.S', price: 3790 },
-      { name: 'Hennessy V.S.O.P', price: 5390 },
-      { name: 'Martell V.S.', price: 2990 },
-      { name: 'Martell V.S.O.P', price: 4490 },
-    ]
-  },
-  {
-    id: 'cognac_arm', section: 'bar',
-    name: 'Армянский коньяк', name_kz: 'Армян коньягы', name_en: 'Armenian Cognac',
-    subtitle: '50ml',
-    items: [
-      { name: 'Ararat 5Y.O.', price: 1790 },
-      { name: 'Ararat Apricot', price: 1990 },
-      { name: 'Ararat Cherry', price: 1790 },
-      { name: 'Ararat Akhtamar 10Y.O.', price: 2190 },
-    ]
-  },
-  {
-    id: 'vermouth', section: 'bar',
-    name: 'Вермуты', name_kz: 'Вермуттар', name_en: 'Vermouths',
-    subtitle: '100ml',
-    items: [
-      { name: 'Martini Fiero', price: 1990 },
-      { name: 'Martini Bianco', price: 1990 },
-      { name: 'Martini Rosso', price: 1990 },
-      { name: 'Martini Bitter', price: 1990 },
-    ]
-  },
-  {
-    id: 'vodka', section: 'bar',
-    name: 'Водка', name_kz: 'Арақ', name_en: 'Vodka',
-    subtitle: '50ml',
-    items: [
-      { name: 'Absolut Elyx', price: 2790 },
-      { name: 'Absolut Original', price: 1890 },
-      { name: 'Absolut Passionfruit', price: 1990 },
-      { name: 'Absolut Citron', price: 2290 },
-      { name: 'Grey Goose', price: 2690 },
-      { name: 'Онегин', name_kz: 'Онегин', name_en: 'Onegin', price: 2690 },
-      { name: 'Jinro Chamisul', name_kz: 'Jinro Chamisul', name_en: 'Jinro Chamisul', desc: 'корейская водка', price: 6790 },
-    ]
-  },
-  {
-    id: 'tequila', section: 'bar',
-    name: 'Текила', name_kz: 'Текила', name_en: 'Tequila',
-    subtitle: '50ml',
-    items: [
-      { name: 'Olmeca Blanco', price: 1990 },
-      { name: 'Olmeca Gold', price: 1990 },
-      { name: 'Patron Silver', price: 2590 },
-      { name: 'Avion Silver', price: 2790 },
-    ]
-  },
-  {
-    id: 'rum_cuba', section: 'bar',
-    name: 'Кубинский ром', name_kz: 'Куба ромы', name_en: 'Cuban Rum',
-    subtitle: '50ml',
-    items: [
-      { name: 'Havana Club 3 Y.O', price: 1490 },
-      { name: 'Havana Club Especial', price: 1990 },
-      { name: 'Havana Club Cuban Spiced', price: 1990 },
-      { name: 'Havana Club 7 Y.O.', price: 1990 },
-    ]
-  },
-  {
-    id: 'rum_pr', section: 'bar',
-    name: 'Ром Пуэрто-Рико', name_kz: 'Пуэрто-Рико ромы', name_en: 'Puerto Rico Rum',
-    subtitle: '50ml',
-    items: [
-      { name: 'Bacardi Carta Blanco', price: 1590 },
-      { name: 'Bacardi Carta Negra', price: 1590 },
-      { name: 'Bacardi Oakheart', price: 1590 },
-      { name: 'Bacardi Spiced', price: 1590 },
-    ]
-  },
-  {
-    id: 'liqueurs', section: 'bar',
-    name: 'Настойки и ликёры', name_kz: 'Настойка мен ликёрлар', name_en: 'Liqueurs',
-    subtitle: '50ml',
-    items: [
-      { name: 'Becherovka', price: 1490 },
-      { name: 'Malibu Coconut Rum', price: 2090 },
-      { name: 'Kahlua', price: 2390 },
-      { name: 'Baileys', price: 1990 },
-      { name: 'Jagermeister', price: 2290 },
-      { name: 'Sambuca', price: 1890 },
-      { name: 'Absinthe', name_kz: 'Абсент', name_en: 'Absinthe', price: 1990 },
-      { name: 'Cointreau', price: 1990 },
-      { name: 'Peachtree', price: 1990 },
-      { name: 'Blue Curacao', price: 1990 },
-      { name: 'Aperol', price: 2390 },
-      { name: 'Campari', price: 2190 },
-    ]
-  },
-  {
-    id: 'gin', section: 'bar',
-    name: 'Джин', name_kz: 'Джин', name_en: 'Gin',
-    subtitle: '50ml',
-    items: [
-      { name: 'Beefeater', price: 1790 },
-      { name: 'Beefeater Pink Strawberry', price: 2190 },
-      { name: 'Beefeater Blackberry', price: 1790 },
-      { name: 'Bombay Sapphire', price: 1990 },
-    ]
-  },
-  {
-    id: 'tea', section: 'bar',
-    name: 'Чайная коллекция', name_kz: 'Шай коллекциясы', name_en: 'Tea collection',
-    items: [
-      { name: 'Пуэр Вишня-Корица', name_kz: 'Пуэр Шие-Дарчын', name_en: 'Puer Cherry-Cinnamon', price: 1390 },
-      { name: 'Шишкин Лес', name_kz: 'Шишкин Орманы', name_en: 'Pine Forest', price: 1390 },
-      { name: 'Улун Молочный Чай Сянь Цзинь Сю Ань', name_kz: 'Улун Сүтті Шай', name_en: 'Oolong Milk Tea Xian Jin Xiu An', price: 1390 },
-      { name: 'Лесная Земляника', name_kz: 'Орман Бүлдіргені', name_en: 'Wild Strawberry', price: 1390 },
-      { name: 'Секрет Гейши', name_kz: 'Гейша сыры', name_en: 'Geisha Secret', price: 1390 },
-      { name: 'Марокканский', name_kz: 'Марокко шайы', name_en: 'Moroccan', price: 1390 },
-      { name: 'Ташкентский', name_kz: 'Ташкент шайы', name_en: 'Tashkent', price: 1390 },
-      { name: 'Ягодный', name_kz: 'Жидекті', name_en: 'Berry', price: 1390 },
-      { name: 'Фруктовый', name_kz: 'Жемісті', name_en: 'Fruit', price: 1390 },
-      { name: 'Малиновый', name_kz: 'Таңқурайлы', name_en: 'Raspberry', price: 1390 },
-      { name: 'Байский', name_kz: 'Бай шайы', name_en: 'Bai', price: 1390 },
-      { name: 'Чай Чёрный', name_kz: 'Қара шай', name_en: 'Black tea', price: 990 },
-      { name: 'Чай Зелёный', name_kz: 'Жасыл шай', name_en: 'Green tea', price: 990 },
-    ]
-  },
-  {
-    id: 'coffee', section: 'bar',
-    name: 'Кофе', name_kz: 'Кофе', name_en: 'Coffee',
-    items: [
-      { name: 'Double Espresso', price: 990 },
-      { name: 'Americano', price: 990 },
-      { name: 'Cappuccino', name_kz: 'Капучино', name_en: 'Cappuccino', price: 1050 },
-      { name: 'Flat White', price: 1050 },
-      { name: 'Latte', name_kz: 'Латте', name_en: 'Latte', price: 1050 },
-      { name: 'Raf', price: 1790 },
-      { name: 'Frappuccino', name_kz: 'Фраппучино', name_en: 'Frappuccino', price: 1690 },
-      { name: 'Гляссе', name_kz: 'Гляссе', name_en: 'Glacé', price: 1590 },
-      { name: 'Espresso', price: 700 },
-    ]
-  },
-  {
-    id: 'lemonades', section: 'bar',
-    name: 'Лимонады', name_kz: 'Лимонадтар', name_en: 'Lemonades',
-    items: [
-      { name: 'Клубника Огурец', name_kz: 'Құлпынай Қияр', name_en: 'Strawberry Cucumber', price: 2590 },
-      { name: 'Киви Клубника', name_kz: 'Киви Құлпынай', name_en: 'Kiwi Strawberry', price: 2590 },
-      { name: 'Киви Лайм', name_kz: 'Киви Лайм', name_en: 'Kiwi Lime', price: 2590 },
-      { name: 'Манго Маракуйя', name_kz: 'Манго Маракуйя', name_en: 'Mango Passion Fruit', price: 2590 },
-      { name: 'Тропический', name_kz: 'Тропикалық', name_en: 'Tropical', price: 2590 },
-      { name: 'Гранат Малина', name_kz: 'Анар Таңқурай', name_en: 'Pomegranate Raspberry', price: 2590 },
-      { name: 'Ягодный', name_kz: 'Жидекті', name_en: 'Berry', price: 2590 },
-      { name: 'Мохито', name_kz: 'Мохито', name_en: 'Mojito', price: 2590 },
-      { name: 'Турецкий', name_kz: 'Түрік лимонады', name_en: 'Turkish', price: 2590 },
-      { name: 'Izakaya', price: 2590 },
-    ]
-  },
-  {
-    id: 'cold_drinks', section: 'bar',
-    name: 'Холодные напитки', name_kz: 'Суық сусындар', name_en: 'Cold drinks',
-    items: [
-      { name: 'Coca-Cola / Fanta / Sprite', name_kz: 'Coca-Cola / Fanta / Sprite', name_en: 'Coca-Cola / Fanta / Sprite', desc: '0,25л', price: 990 },
-      { name: 'Turan Water', name_kz: 'Turan Water', name_en: 'Turan Water', desc: '0,5л', price: 890 },
-      { name: 'Gracio в ассортименте', name_kz: 'Gracio ассортиментте', name_en: 'Gracio assortment', price: 1490 },
-      { name: 'Swell в ассортименте', name_kz: 'Swell ассортиментте', name_en: 'Swell assortment', price: 2190 },
-      { name: 'Red Bull', name_kz: 'Red Bull', name_en: 'Red Bull', desc: '0,25л', price: 1790 },
-      { name: 'Schweppes', name_kz: 'Schweppes', name_en: 'Schweppes', desc: '0,33л', price: 1290 },
-      { name: 'Borjomi', name_kz: 'Borjomi', name_en: 'Borjomi', price: 1290 },
-    ]
-  },
-  {
-    id: 'milkshakes', section: 'bar',
-    name: 'Милкшейки', name_kz: 'Милкшейктер', name_en: 'Milkshakes',
-    items: [
-      { name: 'Банановый', name_kz: 'Бананды', name_en: 'Banana', price: 2290 },
-      { name: 'Клубника Банан', name_kz: 'Құлпынай Банан', name_en: 'Strawberry Banana', price: 2290 },
-      { name: 'Клубничный', name_kz: 'Құлпынайлы', name_en: 'Strawberry', price: 2590 },
-      { name: 'Шоколадный', name_kz: 'Шоколадты', name_en: 'Chocolate', price: 2590 },
-    ]
-  },
-  {
-    id: 'fresh', section: 'bar',
-    name: 'Фреш', name_kz: 'Фреш', name_en: 'Fresh juice',
-    items: [
-      { name: 'Апельсиновый', name_kz: 'Апельсинді', name_en: 'Orange', price: 2490 },
-      { name: 'Яблоко Морковь', name_kz: 'Алма Сәбіз', name_en: 'Apple Carrot', price: 1290 },
-      { name: 'Яблочный', name_kz: 'Алмалы', name_en: 'Apple', price: 1290 },
-    ]
-  },
-  {
-    id: 'cigarettes', section: 'bar',
-    name: 'Сигареты', name_kz: 'Темекі', name_en: 'Cigarettes',
-    items: [
-      { name: 'Dunhill', price: 1990 },
-      { name: 'Esse', price: 2090 },
-      { name: 'Marlboro', price: 1990 },
-      { name: 'Richmond', price: 1890 },
-      { name: 'Iqos', price: 2090 },
-      { name: 'Glo', price: 490 },
-      { name: 'Lighter / Зажигалка', name_kz: 'Зажигалка', name_en: 'Lighter', price: 490 },
-    ]
-  },
+  { id: "special", section: "kitchen", name: "Специальное меню", name_kz: "Арнайы мәзір", name_en: "Special Menu", items: [
+    { name: "Сёмга в кунжуте со свежими листьями салата", name_kz: "Күнжітке аунатылған албырт, жаңа піскен салат жапырақтарымен", name_en: "Sesame-Crusted Salmon with Fresh Greens", img: "img/sp_salmon_sesame.webp", price: 4290 },
+    { name: "Мандарин и финики с солёным сыром", name_kz: "Мандарин мен құрма тұзды ірімшікпен", name_en: "Mandarin & Dates with Brined Cheese", img: "img/sp_mandarin.webp", price: 2990 },
+    { name: "Манго и буррата, свежий салат", name_kz: "Манго мен буррата, балғын салат", name_en: "Mango & Burrata Fresh Salad", img: "img/sp_mango_burrata.webp", price: 3990 },
+    { name: "Битые огурцы с чесноком и кунжутом", name_kz: "Жаншылған қияр сарымсақ және күнжітпен", name_en: "Smashed Cucumbers with Garlic & Sesame", img: "img/sp_cucumbers.webp", price: 1390 },
+    { name: "Удон с креветками в сливочном соусе", name_kz: "Кілегейлі тұздықтағы асшаян қосылған удон", name_en: "Shrimp Udon in Creamy Sauce", img: "img/sp_udon_cream.webp", price: 3890 },
+    { name: "Рисовый кейк с острым лососем и жареным луком", name_kz: "Күріш кейкі ащы албырт және қуырылған пиязбен", name_en: "Rice Cakes with Spicy Salmon & Fried Onion", img: "img/sp_rice_cake.webp", price: 3690 },
+    { name: "Говяжье ребро томлёное, с печёным ананасом", name_kz: "Баяу бұқтырылған сиыр қабырғасы, пеште пісірілген ананаспен", name_en: "Slow-Cooked Beef Rib with Baked Pineapple", img: "img/sp_beef_rib.webp", price: 6290 },
+    { name: "Кимчи-тиге, острый корейский суп", name_kz: "Кимчи-чиге, ащы корей сорпасы", name_en: "Kimchi-jjigae, Spicy Korean Soup", img: "img/sp_kimchi.webp", price: 4290 },
+  ] },
+  { id: "salads", section: "kitchen", name: "Салаты", name_kz: "Салаттар", name_en: "Salads", items: [
+    { name: "Греческий", name_kz: "Грек салаты", name_en: "Greek Salad", img: "img/greek.webp", price: 2690 },
+    { name: "Жареный баклажан с томатами", name_kz: "Қызанақпен қуырылған баялды", name_en: "Fried Eggplant with Tomatoes", img: "img/eggplant.webp", price: 2890 },
+    { name: "Кацу салат с курицей и овощами", name_kz: "Тауық кацу салаты", name_en: "Chicken Katsu Salad", img: "img/katsu_salad.webp", price: 2790 },
+    { name: "Руккола с креветками с соусом терияки", name_kz: "Асшаян қосылған руккола", name_en: "Arugula & Shrimp with Teriyaki", img: "img/arugula.webp", price: 3590 },
+    { name: "Салат с древесными грибами", name_kz: "Ағаш саңырауқұлақ салаты", name_en: "Wood Ear Mushroom Salad", img: "img/wood_mushroom.webp", price: 2890 },
+    { name: "Салат с телятиной в имбирной заправке", name_kz: "Зімбір тұздығымен бұзау еті салаты", name_en: "Veal Salad with Ginger Dressing", img: "img/veal_ginger.webp", price: 3590 },
+    { name: "Стейк салат из телятины с артишоками", name_kz: "Артишок қосылған стейк салат", name_en: "Veal Steak Salad with Artichokes", img: "img/steak_salad.webp", price: 4990 },
+    { name: "Цезарь с курицей", name_kz: "Тауық қосылған Цезарь", name_en: "Chicken Caesar", img: "img/caesar.webp", price: 2990 },
+    { name: "Салат с запечённой тыквой и грушей", name_kz: "Пісірілген асқабақ пен алмұрт салаты", name_en: "Roasted Pumpkin & Pear Salad", desc: "Запечённая тыква и груша, виноград, руккола, крем-фета и сыр дорблю", desc_kz: "Пісірілген асқабақ пен алмұрт, жүзім, руккола, фета кремі және дорблю ірімшігі", desc_en: "Roasted pumpkin and pear, grapes, arugula, feta cream and dorblu cheese", img: "img/pumpkin_pear.webp", price: 2890 },
+  ] },
+  { id: "cold_appetizers", section: "kitchen", name: "Холодные закуски", name_kz: "Суық тіскебасарлар", name_en: "Cold Appetizers", items: [
+    { name: "Сырная нарезка", name_kz: "Ірімшік платосы", name_en: "Cheese Platter", img: "img/cheese_plate.webp", price: 5490 },
+    { name: "Сет закусок", name_kz: "Тіскебасар сеті", name_en: "Appetizer Set", desc: "Капуста кимчи, огурцы, помидоры черри в авторском маринаде", desc_kz: "Кимчи қырыққабаты, қияр, авторлық маринадтағы черри қызанақтары", desc_en: "Kimchi cabbage, cucumbers and cherry tomatoes in our own marinade", img: "img/snack_set.webp", price: 2090 },
+    { name: "Рыбная нарезка", name_kz: "Балық платосы", name_en: "Fish Platter", price: 8090 },
+    { name: "Фруктовая нарезка", name_kz: "Жеміс платосы", name_en: "Fruit Platter", price: 6590 },
+  ] },
+  { id: "asian_snacks", section: "kitchen", name: "Азиатские закуски", name_kz: "Азиялық тіскебасарлар", name_en: "Asian Appetizers", items: [
+    { name: "Кацу сэндвич с курицей", name_kz: "Тауық еті қосылған кацу сэндвич", name_en: "Chicken Katsu Sando", img: "img/katsu_sando.webp", price: 1590 },
+    { name: "Креветки медовые", name_kz: "Балды асшаян", name_en: "Honey Shrimp", img: "img/honey_shrimp.webp", price: 2290 },
+    { name: "Креветки том ям", name_kz: "Том ям асшаяны", name_en: "Tom Yum Shrimp", img: "img/tomyum_shrimp.webp", price: 2290 },
+    { name: "Хрустящий кальмар", name_kz: "Қытырлақ кальмар", name_en: "Crispy Squid", desc: "С соусом спайси", desc_kz: "Спайси тұздығымен", desc_en: "With spicy sauce", img: "img/crispy_squid.webp", price: 1090 },
+    { name: "Гедза с курицей", name_kz: "Тауық гедзасы", name_en: "Chicken Gyoza", img: "img/gyoza.webp", price: 1800 },
+    { name: "Гедза с уткой", name_kz: "Үйрек гедзасы", name_en: "Duck Gyoza", img: "img/gyoza.webp", price: 1990 },
+    { name: "Гедза с креветками", name_kz: "Асшаян гедзасы", name_en: "Shrimp Gyoza", img: "img/gyoza.webp", price: 2290 },
+    { name: "Капуста кимчи", name_kz: "Кимчи қырыққабат", name_en: "Kimchi Cabbage", price: 590 },
+    { name: "Помидоры кимчи", name_kz: "Кимчи қызанақ", name_en: "Kimchi Tomatoes", price: 790 },
+  ] },
+  { id: "hot_appetizers", section: "kitchen", name: "Горячие закуски", name_kz: "Ыстық тіскебасарлар", name_en: "Hot Appetizers", items: [
+    { name: "Покумпаб с креветками", name_kz: "Асшаян покумпаб", name_en: "Shrimp Pokeumbap", desc: "Корейский жареный рис с овощами, яйцом и обжаренными креветками, кунжутное масло и соевый соус", desc_kz: "Көкөніс, жұмыртқа және қуырылған асшаян қосылған корейше қуырылған күріш, күнжіт майы мен соя тұздығы", desc_en: "Korean fried rice with vegetables, egg and fried shrimp, sesame oil and soy sauce", img: "img/pokeumbap.webp", price: 2290 },
+    { name: "Хрустящие креветки с апельсином", name_kz: "Апельсинмен қытырлақ асшаян", name_en: "Crispy Orange Shrimp", desc: "Креветки в кляре с фирменным спайси-соусом и свежими кольцами апельсина", desc_kz: "Фирмалық спайси тұздығы мен балғын апельсин сақиналары қосылған кляр ішіндегі асшаян", desc_en: "Battered shrimp with our signature spicy sauce and fresh orange slices", img: "img/crispy_shrimp_orange.webp", price: 2990 },
+    { name: "Хрустящие крылышки", name_kz: "Қытырлақ қанаттар", name_en: "Crispy Wings", img: "img/wings.webp", price: 3590 },
+    { name: "Эноки жареные", name_kz: "Қуырылған эноки", name_en: "Fried Enoki", desc: "Хрустящие жареные грибы эноки с пикантным острым соусом", desc_kz: "Ащы тұздықпен берілетін қытырлақ қуырылған эноки саңырауқұлақтары", desc_en: "Crispy fried enoki mushrooms with a piquant hot sauce", img: "img/enoki_fried.webp", price: 2290 },
+    { name: "Эноки на воке", name_kz: "Воктағы эноки", name_en: "Wok Enoki", desc: "Тонкие грибочки в остром соусе", desc_kz: "Ащы тұздықтағы жіңішке саңырауқұлақтар", desc_en: "Slender mushrooms in a hot sauce", img: "img/enoki_wok.webp", price: 2290 },
+    { name: "Кушияки", name_en: "Kushiyaki", desc: "Куриные шашлычки, маринованные огурцы, ким-чи, маринованный рис", desc_kz: "Тауық кәуаптары, маринадталған қияр, кимчи, маринадталған күріш", desc_en: "Chicken skewers, pickled cucumbers, kimchi, seasoned rice", img: "img/kushiyaki.webp", price: 2490 },
+    { name: "Соте из морепродуктов", name_kz: "Теңіз өнімдері соте", name_en: "Seafood Saute", desc: "Семга, мидии, креветки, осьминоги и вонголе в насыщенном сливочном соусе", desc_kz: "Қою кілегейлі тұздықтағы албырт, мидия, асшаян, сегізаяқ және вонголе", desc_en: "Salmon, mussels, shrimp, octopus and vongole in a rich creamy sauce", img: "img/seafood_saute.webp", price: 6290 },
+    { name: "Покумпаб с курицей", name_kz: "Тауық покумпаб", name_en: "Chicken Pokeumbap", price: 2290 },
+    { name: "Спринг роллы с креветками", name_kz: "Асшаян спринг ролл", name_en: "Shrimp Spring Rolls", price: 2590 },
+    { name: "Спринг роллы с курицей", name_kz: "Тауық спринг ролл", name_en: "Chicken Spring Rolls", price: 2590 },
+    { name: "Трубочки с томленым мясом и сыром", name_kz: "Ет пен ірімшік қосылған түтікшелер", name_en: "Slow-Cooked Meat & Cheese Rolls", price: 4590 },
+    { name: "Чикен в азиатском соусе с сыром", name_kz: "Азиялық тұздықтағы тауық еті", name_en: "Chicken in Asian Sauce with Cheese", price: 2590 },
+    { name: "Эби динамит", name_en: "Ebi Dynamite", desc: "Креветки, соус ким-чи, японский кляр", desc_kz: "Асшаян, кимчи тұздығы, жапон кляры", desc_en: "Shrimp, kimchi sauce, Japanese batter", price: 2990 },
+  ] },
+  { id: "soups", section: "kitchen", name: "Супы", name_kz: "Сорпалар", name_en: "Soups", items: [
+    { name: "Рамен с курицей", name_kz: "Тауық рамен", name_en: "Chicken Ramen", img: "img/ramen_chicken.webp", price: 2990 },
+    { name: "Рамен сливочный с копченой говядиной и курицей", name_kz: "Кілегейлі рамен", name_en: "Creamy Ramen with Smoked Beef & Chicken", desc: "Насыщенный бульон, нежная курица и ароматная копченая говядина на сливочной основе", desc_kz: "Қанық сорпа, жұмсақ тауық еті және кілегей қосылған хош иісті ысталған сиыр еті", desc_en: "Rich creamy broth with tender chicken and fragrant smoked beef", img: "img/ramen_creamy.webp", price: 3590 },
+    { name: "Суп Том-кха", name_en: "Tom Kha", desc: "Насыщенный суп с куриным филе, картофелем и шпинатом, пряной пастой том-ям и ароматным сельдереем", desc_kz: "Тауық филесі, картоп және саумалдық, ащы том-ям пастасы мен хош иісті балдыркөк қосылған қанық сорпа", desc_en: "Rich soup with chicken fillet, potato and spinach, spicy tom yum paste and celery", img: "img/tom_kha.webp", price: 2990 },
+    { name: "Том ям с морепродуктами", name_kz: "Теңіз өнімдері қосылған том ям", name_en: "Seafood Tom Yum", desc: "Тайский суп с пряно-кислым вкусом: креветки, шампиньоны, филе семги, лимонграсс, острый перец и кокосовое молоко", desc_kz: "Ащы-қышқыл дәмді тай сорпасы: асшаян, шампиньон, албырт филесі, лимонграсс, ащы бұрыш және кокос сүті", desc_en: "Hot-and-sour Thai soup: shrimp, mushrooms, salmon fillet, lemongrass, chili and coconut milk", img: "img/tom_yum.webp", price: 5990 },
+    { name: "Фо-бо", name_en: "Pho Bo", desc: "Лапша фо-бо, говядина, лимонграсс, листья лайма, кинза, имбирь", desc_kz: "Фо-бо кеспесі, сиыр еті, лимонграсс, лайм жапырақтары, кинза, зімбір", desc_en: "Pho noodles, beef, lemongrass, lime leaves, coriander, ginger", img: "img/pho_bo.webp", price: 2890 },
+    { name: "Куриный суп", name_kz: "Тауық сорпасы", name_en: "Chicken Soup", price: 1890 },
+    { name: "Лапша по-домашнему", name_kz: "Үй кеспесі", name_en: "Homestyle Noodle Soup", price: 1890 },
+  ] },
+  { id: "hot_dishes", section: "kitchen", name: "Горячие блюда", name_kz: "Ыстық тағамдар", name_en: "Main Dishes", items: [
+    { name: "Бульгоги", name_en: "Bulgogi", img: "img/bulgogi.webp", price: 5590 },
+    { name: "Вонтон с телятиной и тыквой", name_kz: "Бұзау еті мен асқабақ вонтоны", name_en: "Wonton with Veal & Pumpkin", desc: "Нежное тесто с начинкой из телятины и тыквы на тыквенном пюре с кедровыми орехами, фета-кремом и острым ладжан-соусом", desc_kz: "Бұзау еті мен асқабақ салынған нәзік қамыр, асқабақ езбесі, самырсын жаңғағы, фета кремі және ащы ладжан тұздығы", desc_en: "Delicate dumplings filled with veal and pumpkin on pumpkin purée with pine nuts, feta cream and hot chili sauce", img: "img/wonton_veal.webp", price: 3390 },
+    { name: "Креветки в кокосовом карри", name_kz: "Кокос каридегі асшаян", name_en: "Shrimp in Coconut Curry", desc: "Креветки, кокосовое карри, маринованный рис", desc_kz: "Асшаян, кокос карриі, маринадталған күріш", desc_en: "Shrimp, coconut curry, seasoned rice", img: "img/shrimp_curry.webp", price: 3990 },
+    { name: "Медальоны в грибном соусе", name_kz: "Саңырауқұлақ тұздығындағы медальондар", name_en: "Medallions in Mushroom Sauce", desc: "Вырезка, картофельное пюре, грибной соус, лук криспи", desc_kz: "Сүбе еті, картоп езбесі, саңырауқұлақ тұздығы, қытырлақ пияз", desc_en: "Tenderloin, mashed potato, mushroom sauce, crispy onion", img: "img/medallions_mushroom.webp", price: 5490 },
+    { name: "Острая жареная курица", name_kz: "Ащы қуырылған тауық", name_en: "Spicy Fried Chicken", desc: "Бедро курицы в панировке с пряным чесноком и зеленым луком", desc_kz: "Сарымсақ пен көк пияз қосылған, панировкадағы тауық саны", desc_en: "Breaded chicken thigh with spicy garlic and spring onion", img: "img/spicy_chicken.webp", price: 3590 },
+    { name: "Тайские пампушки с мясом", name_kz: "Етті тай пампушкалары", name_en: "Thai Buns with Meat", desc: "Сочное мясо и яркие овощи в пряном соевом соусе с кунжутом", desc_kz: "Күнжіт қосылған дәмдеуішті соя тұздығындағы шырынды ет пен көкөністер", desc_en: "Juicy meat and colourful vegetables in a spiced soy sauce with sesame", img: "img/pampushki.webp", price: 2890 },
+    { name: "Гёдза с сёмгой", name_kz: "Албырт қосылған гёдза", name_en: "Salmon Gyoza", desc: "Классические японские гёдза с сёмгой", desc_kz: "Албырт қосылған классикалық жапон гёдзасы", desc_en: "Classic Japanese gyoza with salmon", img: "img/gyoza_salmon.webp", price: 2990 },
+  ] },
+  { id: "grill", section: "kitchen", name: "Гриль хаус", name_kz: "Гриль хаус", name_en: "Grill House", items: [
+    { name: "Рибай Cheese из говядины", name_kz: "Сиыр етінен Рибай Cheese", name_en: "Beef Ribeye Cheese", desc: "Стейк из рибая тонкими слайсами с соусом бульгоги и сливочно-сырной заливкой", desc_kz: "Жұқа туралған рибай стейкі, бульгоги тұздығы және кілегейлі-ірімшік тұздығы", desc_en: "Thinly sliced ribeye with bulgogi sauce and a creamy cheese topping", img: "img/ribeye_cheese.webp", price: 7490 },
+    { name: "Рибай Cheese из конины", name_kz: "Жылқы етінен Рибай Cheese", name_en: "Horse Meat Ribeye Cheese", desc: "Стейк из рибая тонкими слайсами с соусом бульгоги и сливочно-сырной заливкой", desc_kz: "Жұқа туралған рибай стейкі, бульгоги тұздығы және кілегейлі-ірімшік тұздығы", desc_en: "Thinly sliced ribeye with bulgogi sauce and a creamy cheese topping", img: "img/ribeye_cheese.webp", price: 7490 },
+    { name: "Стейк томагавк Самурай", name_kz: "Томагавк Самурай стейгі", name_en: "Tomahawk Steak Samurai", img: "img/tomahawk.webp", price: 10990 },
+    { name: "Пеппер стейк", name_en: "Pepper Steak", price: 6590 },
+    { name: "Рибай стейк из говядины", name_kz: "Сиыр етінен рибай стейк", name_en: "Beef Ribeye Steak", price: 5990 },
+    { name: "Рибай стейк из конины", name_kz: "Жылқы етінен рибай стейк", name_en: "Horse Meat Ribeye Steak", price: 5990 },
+    { name: "Тибон стейк", name_en: "T-Bone Steak", price: 5990 },
+  ] },
+  { id: "fish", section: "kitchen", name: "Рыба", name_kz: "Балық", name_en: "Fish", items: [
+    { name: "Дорадо на гриле", name_kz: "Грильдегі дорадо", name_en: "Grilled Dorado", img: "img/dorado_grill.webp", price: 5890 },
+    { name: "Дорадо в пергаменте", name_kz: "Пергаменттегі дорадо", name_en: "Dorado in Parchment", desc: "Запечённая дорадо с черри, маслинами, чесноком и лаймом; подается с хрустящим хлебом и фирменным японским соусом", desc_kz: "Черри, зәйтүн, сарымсақ және лайм қосып пісірілген дорадо; қытырлақ нан және фирмалық жапон тұздығымен беріледі", desc_en: "Baked dorado with cherry tomatoes, olives, garlic and lime; served with crispy bread and our Japanese sauce", img: "img/dorado_parchment.webp", price: 7190 },
+    { name: "Семга на гриле", name_kz: "Грильдегі семга", name_en: "Grilled Salmon", price: 6490 },
+    { name: "Сибас на гриле", name_kz: "Грильдегі сибас", name_en: "Grilled Sea Bass", price: 5890 },
+    { name: "Форель на гриле", name_kz: "Грильдегі форель", name_en: "Grilled Trout", price: 4990 },
+  ] },
+  { id: "rice_noodles", section: "kitchen", name: "Рис и лапша", name_kz: "Күріш пен кеспе", name_en: "Rice & Noodles", items: [
+    { name: "Тяхан с говядиной", name_kz: "Сиыр еті тяхан", name_en: "Beef Chahan", desc: "Рис, овощи, вырезка", desc_kz: "Күріш, көкөністер, сүбе еті", desc_en: "Rice, vegetables, tenderloin", img: "img/chahan_beef.webp", price: 3290 },
+    { name: "Удон с креветками", name_kz: "Асшаян удон", name_en: "Shrimp Udon", desc: "Пшеничная лапша, креветки, овощи", desc_kz: "Бидай кеспесі, асшаян, көкөністер", desc_en: "Wheat noodles, shrimp, vegetables", img: "img/udon_shrimp.webp", price: 3390 },
+    { name: "Удон с курицей", name_kz: "Тауық удон", name_en: "Chicken Udon", desc: "Пшеничная лапша, куриное филе, овощи", desc_kz: "Бидай кеспесі, тауық филесі, көкөністер", desc_en: "Wheat noodles, chicken fillet, vegetables", img: "img/udon_chicken.webp", price: 2990 },
+    { name: "Mongolian Beef", name_kz: "Моңғол сиыр еті", name_en: "Mongolian Beef", desc: "Вырезка, фирменный соус, маринованный рис, зеленый лук", desc_kz: "Сүбе еті, фирмалық тұздық, маринадталған күріш, көк пияз", desc_en: "Tenderloin, signature sauce, seasoned rice, spring onion", img: "img/mongolian.webp", price: 3990 },
+    { name: "Кунг пао", name_en: "Kung Pao", img: "img/kung_pao.webp", price: 3290 },
+    { name: "Жареный рамен с говядиной", name_kz: "Сиыр етімен қуырылған рамен", name_en: "Fried Ramen with Beef", desc: "Сочная говядина с ароматной лапшой, пропитанной фирменным соусом", desc_kz: "Шырынды сиыр еті және фирмалық тұздық сіңген хош иісті кеспе", desc_en: "Juicy beef with fragrant noodles in our signature sauce", img: "img/fried_ramen_beef.webp", price: 3890 },
+    { name: "Удон с говядиной", name_kz: "Сиыр еті удон", name_en: "Beef Udon", desc: "Пшеничная лапша, вырезка, овощи", desc_kz: "Бидай кеспесі, сүбе еті, көкөністер", desc_en: "Wheat noodles, tenderloin, vegetables", price: 3490 },
+  ] },
+  { id: "wok", section: "kitchen", name: "Жаровни", name_kz: "Қуырғыштар", name_en: "Sizzling Pans", items: [
+    { name: "Жаровня с говядиной", name_kz: "Сиыр етімен жаровня", name_en: "Beef Wok", img: "img/zharovnya_beef.webp", price: 4590 },
+    { name: "Жаровня с креветками", name_kz: "Асшаянмен жаровня", name_en: "Shrimp Wok", img: "img/zharovnya_shrimp.webp", price: 3490 },
+    { name: "Жаровня с курицей", name_kz: "Тауықпен жаровня", name_en: "Chicken Wok", img: "img/zharovnya_chicken.webp", price: 2490 },
+  ] },
+  { id: "sets", section: "kitchen", name: "Сеты", name_kz: "Сеттер", name_en: "Sets", items: [
+    { name: "Сет запеченный", name_kz: "Пісірілген сет", name_en: "Baked Set", desc: "Филадельфия хот 8 шт, кунжут хот 8 шт, калифорния хот 8 шт, цезарь хот 8 шт", desc_kz: "Филадельфия хот 8 дана, күнжіт хот 8 дана, калифорния хот 8 дана, цезарь хот 8 дана", desc_en: "Philadelphia Hot 8 pcs, Sesame Hot 8 pcs, California Hot 8 pcs, Caesar Hot 8 pcs", img: "img/set_baked.webp", price: 11900 },
+    { name: "Сет на двоих", name_kz: "Екі адамға сет", name_en: "Set for Two", desc: "Филадельфия классик 8 шт, сяке темпура 8 шт, каппа маки 8 шт, сяке маки 8 шт", desc_kz: "Филадельфия классик 8 дана, сяке темпура 8 дана, каппа маки 8 дана, сяке маки 8 дана", desc_en: "Philadelphia Classic 8 pcs, sake tempura 8 pcs, kappa maki 8 pcs, sake maki 8 pcs", img: "img/set_for_two.webp", price: 9590 },
+    { name: "Сет острый", name_kz: "Ащы сет", name_en: "Spicy Set", desc: "Острый тунец ролл, острый лосось ролл, гунканы: тунец, сёмга, угорь, креветка", desc_kz: "Ащы тунец ролл, ащы лосось ролл, гункандар: тунец, албырт, жыланбалық, асшаян", desc_en: "Spicy tuna roll, spicy salmon roll, gunkan: tuna, salmon, eel, shrimp", img: "img/set_spicy.webp", price: 9590 },
+    { name: "Суши сет от шефа", name_kz: "Шефтен суши сет", name_en: "Chef's Sushi Set", desc: "8 шт: тунец Bigeye, опаленный сибас, лосось, гребешок, авокадо, угорь, креветка, фаланга краба", desc_kz: "8 дана: Bigeye тунеці, күйдірілген сибас, лосось, гребешок, авокадо, жыланбалық, асшаян, краб фалангасы", desc_en: "8 pcs: Bigeye tuna, seared sea bass, salmon, scallop, avocado, eel, shrimp, crab leg", img: "img/chef_sushi_set.webp", price: 6500 },
+    { name: "Сет Fudzi", name_kz: "Fudzi сеті", name_en: "Fudzi Set", desc: "Филадельфия, канада, калифорния hot, унаги темпура", desc_kz: "Филадельфия, канада, калифорния hot, унаги темпура", desc_en: "Philadelphia, Canada, California Hot, unagi tempura", price: 10900 },
+    { name: "Сет Izakaya", name_kz: "Izakaya сеті", name_en: "Izakaya Set", desc: "Филадельфия, канада, калифорния, ясай, радуга, сяке маки, унаги темпура, чиз эби, мураками, каппа маки, унаги маки, эби маки, сяке нигири, унаги нигири", desc_kz: "Филадельфия, канада, калифорния, ясай, кемпірқосақ, сяке маки, унаги темпура, чиз эби, мураками, каппа маки, унаги маки, эби маки, сяке нигири, унаги нигири", desc_en: "Philadelphia, Canada, California, yasai, Rainbow, sake maki, unagi tempura, Cheese Ebi, Murakami, kappa maki, unagi maki, ebi maki, sake nigiri, unagi nigiri", price: 26990 },
+    { name: "Сет Сакура", name_kz: "Сакура сеті", name_en: "Sakura Set", desc: "Бонито, калифорния, филадельфия, америка, эби темпура", desc_kz: "Бонито, калифорния, филадельфия, америка, эби темпура", desc_en: "Bonito, California, Philadelphia, America, ebi tempura", price: 12900 },
+  ] },
+  { id: "rolls", section: "kitchen", name: "Роллы", name_kz: "Роллдар", name_en: "Rolls", items: [
+    { name: "Бонито роллы", name_en: "Bonito Roll", desc: "Угорь, огурец, сливочный сыр, стружка тунца", desc_kz: "Жыланбалық, қияр, кілегейлі ірімшік, тунец жоңқасы", desc_en: "Eel, cucumber, cream cheese, bonito flakes", img: "img/roll_bonito.webp", price: 2490 },
+    { name: "Вегетарианский ролл", name_kz: "Вегетариандық ролл", name_en: "Vegetarian Roll", desc: "Обжаренные в темпуре паприка, цукини и лук-порей", desc_kz: "Темпурада қуырылған паприка, цукини және порей пиязы", desc_en: "Tempura-fried bell pepper, zucchini and leek", img: "img/roll_veg.webp", price: 1990 },
+    { name: "Дракон ролл", name_en: "Dragon Roll", desc: "Креветки, угорь, огурец, сливочный сыр, унаги соус, жареный лук", desc_kz: "Асшаян, жыланбалық, қияр, кілегейлі ірімшік, унаги тұздығы, қуырылған пияз", desc_en: "Shrimp, eel, cucumber, cream cheese, unagi sauce, fried onion", img: "img/roll_dragon.webp", price: 3690 },
+    { name: "Дуэт роллы", name_en: "Duet Roll", desc: "4 шт Филадельфия с огурцом, 4 шт Канада с угрем", desc_kz: "4 дана қияр қосылған Филадельфия, 4 дана жыланбалық қосылған Канада", desc_en: "4 pcs Philadelphia with cucumber, 4 pcs Canada with eel", img: "img/roll_duet.webp", price: 3590 },
+    { name: "Калифорния роллы", name_en: "California Roll", desc: "Краб, авокадо, огурец, тобико", desc_kz: "Краб, авокадо, қияр, тобико", desc_en: "Crab, avocado, cucumber, tobiko", img: "img/roll_california.webp", price: 2290 },
+    { name: "Калифорния с лососем роллы", name_kz: "Лосось қосылған Калифорния", name_en: "California Salmon Roll", desc: "Лосось, авокадо, огурец, тобико", desc_kz: "Лосось, авокадо, қияр, тобико", desc_en: "Salmon, avocado, cucumber, tobiko", img: "img/roll_cal_salmon.webp", price: 2990 },
+    { name: "Калифорния с угрем роллы", name_kz: "Жыланбалық қосылған Калифорния", name_en: "California Eel Roll", desc: "Угорь, авокадо, огурец, тобико", desc_kz: "Жыланбалық, авокадо, қияр, тобико", desc_en: "Eel, avocado, cucumber, tobiko", img: "img/roll_cal_eel.webp", price: 3390 },
+    { name: "Канада роллы", name_en: "Canada Roll", desc: "Копченый угорь, лосось, унаги соус", desc_kz: "Ысталған жыланбалық, лосось, унаги тұздығы", desc_en: "Smoked eel, salmon, unagi sauce", img: "img/roll_canada.webp", price: 3590 },
+    { name: "Острый лосось роллы", name_kz: "Ащы лосось ролл", name_en: "Spicy Salmon Roll", desc: "Лосось, авокадо, огурец, тобико, спайси соус", desc_kz: "Лосось, авокадо, қияр, тобико, спайси тұздығы", desc_en: "Salmon, avocado, cucumber, tobiko, spicy sauce", img: "img/roll_spicy_salmon.webp", price: 2890 },
+    { name: "Острый тунец роллы", name_kz: "Ащы тунец ролл", name_en: "Spicy Tuna Roll", desc: "Тунец, тобико, авокадо, огурец, спайси соус", desc_kz: "Тунец, тобико, авокадо, қияр, спайси тұздығы", desc_en: "Tuna, tobiko, avocado, cucumber, spicy sauce", img: "img/roll_spicy_tuna.webp", price: 2990 },
+    { name: "Филадельфия роллы", name_en: "Philadelphia Roll", desc: "Лосось, авокадо, красная икра, огурец, сливочный сыр", desc_kz: "Лосось, авокадо, қызыл уылдырық, қияр, кілегейлі ірімшік", desc_en: "Salmon, avocado, red caviar, cucumber, cream cheese", img: "img/roll_philadelphia.webp", price: 3390 },
+    { name: "Филадельфия с креветкой и соусом манго", name_kz: "Асшаян және манго тұздығымен Филадельфия", name_en: "Philadelphia with Shrimp & Mango Sauce", desc: "Сливочный сыр, лосось, авокадо, огурцы, креветка, соус манго", desc_kz: "Кілегейлі ірімшік, лосось, авокадо, қияр, асшаян, манго тұздығы", desc_en: "Cream cheese, salmon, avocado, cucumber, shrimp, mango sauce", img: "img/roll_phil_mango.webp", price: 3890 },
+    { name: "Филадельфия хот роллы", name_en: "Philadelphia Hot Roll", desc: "Лосось, угорь, авокадо, тобико", desc_kz: "Лосось, жыланбалық, авокадо, тобико", desc_en: "Salmon, eel, avocado, tobiko", img: "img/roll_phil_hot.webp", price: 3590 },
+    { name: "Чикен дон роллы", name_en: "Chicken Don Roll", desc: "Сливочный сыр Cremette, курица, огурец, лук фри, соус унаги, рис, нори", desc_kz: "Cremette кілегейлі ірімшігі, тауық еті, қияр, фри пиязы, унаги тұздығы, күріш, нори", desc_en: "Cremette cream cheese, chicken, cucumber, fried onion, unagi sauce, rice, nori", img: "img/roll_chicken_don.webp", price: 2290 },
+    { name: "Ролл с креветкой темпура и крабом", name_kz: "Темпура асшаян және краб ролл", name_en: "Shrimp Tempura & Crab Roll", img: "img/roll_tempura_crab.webp", price: 3390 },
+    { name: "Калифорния Hot роллы", name_en: "California Hot Roll", price: 2290 },
+    { name: "Кунжут Hot роллы", name_kz: "Күнжіт Hot ролл", name_en: "Sesame Hot Roll", price: 2490 },
+    { name: "Мураками роллы", name_en: "Murakami Roll", price: 2790 },
+    { name: "Радуга роллы", name_kz: "Кемпірқосақ ролл", name_en: "Rainbow Roll", price: 2290 },
+    { name: "Цезарь Hot роллы", name_en: "Caesar Hot Roll", price: 3290 },
+    { name: "Чиз эби роллы", name_en: "Cheese Ebi Roll", price: 2190 },
+  ] },
+  { id: "tempura_rolls", section: "kitchen", name: "Темпура роллы", name_kz: "Темпура роллдар", name_en: "Tempura Rolls", items: [
+    { name: "Сакура темпура", name_en: "Sakura Tempura", desc: "Сливочный сыр, авокадо, лосось, соус кимчи", desc_kz: "Кілегейлі ірімшік, авокадо, лосось, кимчи тұздығы", desc_en: "Cream cheese, avocado, salmon, kimchi sauce", img: "img/sakura_tempura.webp", price: 2690 },
+    { name: "Унаги темпура", name_en: "Unagi Tempura", desc: "Угорь, сливочный сыр, огурец, унаги соус", desc_kz: "Жыланбалық, кілегейлі ірімшік, қияр, унаги тұздығы", desc_en: "Eel, cream cheese, cucumber, unagi sauce", img: "img/unagi_tempura.webp", price: 3290 },
+    { name: "Эби темпура", name_en: "Ebi Tempura", desc: "Креветки, огурец, спайси соус, тобико, сливочный сыр", desc_kz: "Асшаян, қияр, спайси тұздығы, тобико, кілегейлі ірімшік", desc_en: "Shrimp, cucumber, spicy sauce, tobiko, cream cheese", img: "img/ebi_tempura.webp", price: 3290 },
+    { name: "Америка темпура", name_en: "America Tempura", price: 2690 },
+  ] },
+  { id: "warm_rolls", section: "kitchen", name: "Теплые роллы", name_kz: "Жылы роллдар", name_en: "Baked Rolls", items: [
+    { name: "Запеченный ролл с крабом", name_kz: "Краб қосылған пісірілген ролл", name_en: "Baked Crab Roll", desc: "Краб, авокадо, сырный соус", desc_kz: "Краб, авокадо, ірімшік тұздығы", desc_en: "Crab, avocado, cheese sauce", img: "img/baked_crab_roll.webp", price: 1790 },
+    { name: "Запеченный ролл с лососем", name_kz: "Лосось қосылған пісірілген ролл", name_en: "Baked Salmon Roll", desc: "Лосось, спайси соус, огурец, тобико, сырный соус", desc_kz: "Лосось, спайси тұздығы, қияр, тобико, ірімшік тұздығы", desc_en: "Salmon, spicy sauce, cucumber, tobiko, cheese sauce", img: "img/baked_salmon_roll.webp", price: 2690 },
+    { name: "Запеченный ролл с угрем", name_kz: "Жыланбалық қосылған пісірілген ролл", name_en: "Baked Eel Roll", desc: "Угорь, авокадо, унаги соус, лук фри, сырный соус", desc_kz: "Жыланбалық, авокадо, унаги тұздығы, фри пиязы, ірімшік тұздығы", desc_en: "Eel, avocado, unagi sauce, fried onion, cheese sauce", img: "img/baked_eel_roll.webp", price: 2890 },
+  ] },
+  { id: "hosomaki", section: "kitchen", name: "Хосомаки", name_kz: "Хосомаки", name_en: "Hosomaki", items: [
+    { name: "Авокадо кунжут маки", name_kz: "Авокадо күнжіт маки", name_en: "Avocado Sesame Maki", img: "img/maki_avocado.webp", price: 1190 },
+    { name: "Лосось маки", name_en: "Salmon Maki", img: "img/maki_salmon.webp", price: 1300 },
+    { name: "Огурец кунжут маки", name_kz: "Қияр күнжіт маки", name_en: "Cucumber Sesame Maki", img: "img/maki_cucumber.webp", price: 890 },
+    { name: "Угорь маки", name_kz: "Жыланбалық маки", name_en: "Eel Maki", img: "img/maki_eel.webp", price: 1790 },
+  ] },
+  { id: "nigiri", section: "kitchen", name: "Нигири", name_kz: "Нигири", name_en: "Nigiri", subtitle: "1 шт", items: [
+    { name: "Креветка нигири", name_kz: "Асшаян нигири", name_en: "Shrimp Nigiri", img: "img/nigiri_shrimp.webp", price: 790 },
+    { name: "Лосось нигири", name_en: "Salmon Nigiri", img: "img/nigiri_salmon.webp", price: 790 },
+    { name: "Тунец нигири", name_en: "Tuna Nigiri", img: "img/nigiri_tuna.webp", price: 990 },
+    { name: "Угорь нигири", name_kz: "Жыланбалық нигири", name_en: "Eel Nigiri", img: "img/nigiri_eel.webp", price: 790 },
+    { name: "Гребешок нигири", name_kz: "Гребешок нигири", name_en: "Scallop Nigiri", img: "img/nigiri_scallop.webp", price: 1090 },
+    { name: "Краб нигири", name_en: "Crab Nigiri", img: "img/nigiri_crab.webp", price: 690 },
+  ] },
+  { id: "sashimi", section: "kitchen", name: "Сашими", name_kz: "Сашими", name_en: "Sashimi", items: [
+    { name: "Сашими лосось", name_en: "Salmon Sashimi", img: "img/sashimi_salmon.webp", price: 1890 },
+    { name: "Сашими тунец", name_en: "Tuna Sashimi", img: "img/sashimi_tuna.webp", price: 1990 },
+    { name: "Сашими угорь", name_kz: "Жыланбалық сашими", name_en: "Eel Sashimi", img: "img/sashimi_eel.webp", price: 1990 },
+    { name: "Сашими гребешок", name_en: "Scallop Sashimi", img: "img/sashimi_scallop.webp", price: 2200 },
+    { name: "Сашими краб", name_en: "Crab Sashimi", img: "img/sashimi_crab.webp", price: 2200 },
+  ] },
+  { id: "bento", section: "kitchen", name: "Бенто", name_kz: "Бенто", name_en: "Bento", items: [
+    { name: "Бенто ланч 1", name_en: "Bento Lunch 1", price: 3490 },
+    { name: "Бенто ланч 2", name_en: "Bento Lunch 2", price: 3490 },
+    { name: "Бенто ланч 3", name_en: "Bento Lunch 3", price: 3490 },
+  ] },
+  { id: "garnish", section: "kitchen", name: "Гарниры", name_kz: "Гарнирлер", name_en: "Side Dishes", items: [
+    { name: "Картофель фри", name_kz: "Фри картобы", name_en: "French Fries", price: 990 },
+    { name: "Картофельные дольки", name_kz: "Картоп бөліктері", name_en: "Potato Wedges", price: 990 },
+    { name: "Овощи на гриле", name_kz: "Грильдегі көкөністер", name_en: "Grilled Vegetables", price: 1490 },
+    { name: "Пюре картофельное", name_kz: "Картоп пюресі", name_en: "Mashed Potatoes", price: 790 },
+    { name: "Рис", name_kz: "Күріш", name_en: "Rice", price: 790 },
+  ] },
+  { id: "bakery", section: "kitchen", name: "Выпечка", name_kz: "Нан өнімдері", name_en: "Bakery", items: [
+    { name: "Хлебная корзина", name_kz: "Нан себеті", name_en: "Bread Basket", img: "img/bread_basket.webp", price: 1290 },
+    { name: "Хлебная корзина 0,5", name_kz: "Нан себеті 0,5", name_en: "Bread Basket ½", price: 490 },
+    { name: "Чесночный хлеб", name_kz: "Сарымсақ наны", name_en: "Garlic Bread", price: 890 },
+  ] },
+  { id: "kids", section: "kitchen", name: "Детское меню", name_kz: "Балалар мәзірі", name_en: "Kids Menu", items: [
+    { name: "Картофельно-сырные шарики", name_kz: "Картоп-ірімшік шариктері", name_en: "Potato Cheese Balls", price: 900 },
+    { name: "Клаб сендвич с курицей", name_kz: "Тауық клаб-сэндвич", name_en: "Chicken Club Sandwich", price: 1200 },
+    { name: "Котлета говяжья с пюре", name_kz: "Пюремен сиыр котлеті", name_en: "Beef Cutlet with Mash", price: 2590 },
+    { name: "Котлета говяжья с рисом", name_kz: "Күрішпен сиыр котлеті", name_en: "Beef Cutlet with Rice", price: 2590 },
+    { name: "Куриные котлеты с пюре", name_kz: "Пюремен тауық котлеті", name_en: "Chicken Cutlets with Mash", price: 1590 },
+    { name: "Куриные котлеты с рисом", name_kz: "Күрішпен тауық котлеті", name_en: "Chicken Cutlets with Rice", price: 1590 },
+    { name: "Наггетсы", name_kz: "Наггетс", name_en: "Nuggets", price: 1200 },
+    { name: "Паста с куриным филе", name_kz: "Тауық етті паста", name_en: "Pasta with Chicken", price: 1390 },
+  ] },
+  { id: "desserts", section: "kitchen", name: "Десерты", name_kz: "Десерттер", name_en: "Desserts", items: [
+    { name: "Авторский тирамису", name_kz: "Авторлық тирамису", name_en: "Signature Tiramisu", img: "img/tiramisu.webp", price: 2890 },
+    { name: "Банановый торт", name_kz: "Банан торты", name_en: "Banana Cake", img: "img/banana_cake.webp", price: 2090 },
+    { name: "Брауни", name_en: "Brownie", img: "img/brownie.webp", price: 2590 },
+    { name: "Десерт Павлова с черничным кремом", name_kz: "Көкжидек кремді Павлова", name_en: "Pavlova with Blueberry Cream", img: "img/pavlova.webp", price: 2490 },
+    { name: "Каскад клубничный", name_kz: "Құлпынай каскады", name_en: "Strawberry Cascade", img: "img/cascade_strawberry.webp", price: 3290 },
+    { name: "Наполеон", name_en: "Napoleon", img: "img/napoleon.webp", price: 2090 },
+    { name: "Фисташковый торт с малиной", name_kz: "Таңқурай қосылған піста торты", name_en: "Pistachio Raspberry Cake", img: "img/pistachio_cake.webp", price: 2590 },
+    { name: "Чизкейк Орео", name_kz: "Орео чизкейгі", name_en: "Oreo Cheesecake", img: "img/oreo_cheesecake.webp", price: 2590 },
+    { name: "Японский чизкейк", name_kz: "Жапон чизкейгі", name_en: "Japanese Cheesecake", img: "img/japan_cheesecake.webp", price: 1590 },
+    { name: "Каскад фисташковый", name_kz: "Піста каскады", name_en: "Pistachio Cascade", price: 3290 },
+    { name: "Мороженое с шоколадом и грецким орехом", name_kz: "Шоколад пен жаңғақ қосылған балмұздақ", name_en: "Ice Cream with Chocolate & Walnuts", price: 1990 },
+    { name: "Моти", name_en: "Mochi", price: 1790 },
+    { name: "Фисташковый рулет", name_kz: "Піста рулеті", name_en: "Pistachio Roll", price: 2990 },
+    { name: "Чизкейк испанский", name_kz: "Испан чизкейгі", name_en: "Basque Cheesecake", price: 2590 },
+  ] },
+  { id: "tea_add", section: "kitchen", name: "К чаю", name_kz: "Шайға қосымша", name_en: "For Tea", items: [
+    { name: "Лимон", name_kz: "Лимон", name_en: "Lemon", price: 600 },
+    { name: "Мед", name_kz: "Бал", name_en: "Honey", price: 600 },
+    { name: "Молоко", name_kz: "Сүт", name_en: "Milk", price: 600 },
+    { name: "Шоколад", name_kz: "Шоколад", name_en: "Chocolate", price: 1890 },
+  ] },
+  { id: "beer_snacks", section: "kitchen", name: "Закуски к пиву", name_kz: "Сыраға тіскебасар", name_en: "Beer Snacks", items: [
+    { name: "Арахис", name_kz: "Жержаңғақ", name_en: "Peanuts", price: 690 },
+    { name: "Курт", name_kz: "Құрт", name_en: "Kurt", price: 790 },
+    { name: "Фисташки", name_kz: "Піста", name_en: "Pistachios", price: 1290 },
+    { name: "Чечил", name_kz: "Шешіл ірімшігі", name_en: "Chechil Cheese", price: 990 },
+    { name: "Чипсы Pringles", name_en: "Pringles", price: 990 },
+  ] },
+  { id: "sauces", section: "kitchen", name: "Соусы", name_kz: "Тұздықтар", name_en: "Sauces", items: [
+    { name: "Барбекю", name_en: "BBQ", price: 390 },
+    { name: "Кетчуп", name_en: "Ketchup", price: 490 },
+    { name: "Свит чили", name_en: "Sweet Chili", price: 490 },
+    { name: "Соя", name_kz: "Соя тұздығы", name_en: "Soy Sauce", price: 290 },
+    { name: "Спайси соус", name_en: "Spicy Sauce", price: 490 },
+    { name: "Сырный соус", name_kz: "Ірімшік тұздығы", name_en: "Cheese Sauce", price: 490 },
+    { name: "Тар-тар", name_en: "Tartar Sauce", price: 490 },
+  ] },
+  { id: "extras", section: "kitchen", name: "Допы", name_kz: "Қосымшалар", name_en: "Extras", items: [
+    { name: "Банан", name_kz: "Банан", name_en: "Banana", price: 390 },
+    { name: "Васаби 50 г", name_en: "Wasabi 50g", price: 500 },
+    { name: "Имбирь маринованный 50 г", name_kz: "Тұздалған зімбір 50 г", name_en: "Pickled Ginger 50g", price: 500 },
+    { name: "Куриное филе 50 г", name_kz: "Тауық филесі 50 г", name_en: "Chicken Fillet 50g", price: 500 },
+    { name: "Огурцы 100 г", name_kz: "Қияр 100 г", name_en: "Cucumbers 100g", price: 500 },
+    { name: "Пармезан 100 г", name_en: "Parmesan 100g", price: 2000 },
+    { name: "Перец чили 25 г", name_kz: "Чили бұрышы 25 г", name_en: "Chili Pepper 25g", price: 500 },
+    { name: "Помидор 100 г", name_kz: "Қызанақ 100 г", name_en: "Tomato 100g", price: 500 },
+    { name: "Шрирача 50 г", name_en: "Sriracha 50g", price: 600 },
+    { name: "Ягоды сезонные", name_kz: "Маусымдық жидектер", name_en: "Seasonal Berries", price: 990 },
+  ] },
+  { id: "banquet", section: "kitchen", name: "Банкетные блюда", name_kz: "Банкет тағамдары", name_en: "Banquet Dishes", items: [
+    { name: "Мясной гриль микс", name_kz: "Ет гриль миксі", name_en: "Meat Grill Mix", desc: "Сочная курица, томленая баранья рулька, стейки рибай и тибон, гриль-овощи, картофельные дольки, костный мозг, цыплёнок табака, французский багет, соус деми-глас", desc_kz: "Шырынды тауық еті, баяу бұқтырылған қой сирағы, рибай және тибон стейктері, грильдегі көкөністер, картоп тілімдері, сүйек кемігі, табака балапаны, француз багеті, деми-глас тұздығы", desc_en: "Juicy chicken, slow-cooked lamb shank, ribeye and T-bone steaks, grilled vegetables, potato wedges, bone marrow, chicken tabaka, French baguette, demi-glace", img: "img/meat_grill_mix.webp", price: 34990 },
+    { name: "Рыбный гриль микс", name_kz: "Балық гриль миксі", name_en: "Fish Grill Mix", desc: "Дорадо, сибас, форель, семга, креветки, картофельные дольки, овощи на гриле", desc_kz: "Дорадо, сибас, бахтах, албырт, асшаян, картоп тілімдері, грильдегі көкөністер", desc_en: "Dorado, sea bass, trout, salmon, shrimp, potato wedges, grilled vegetables", img: "img/fish_grill_mix.webp", price: 33990 },
+    { name: "Фирменный лосось «Izakaya»", name_kz: "«Izakaya» фирмалық лососі", name_en: "Izakaya Signature Whole Salmon", desc: "Целый лосось, запечённый с пряными травами, сливочным соусом и жареными на воке овощами", desc_kz: "Дәмдеуіш шөптермен пеште пісірілген тұтас лосось, кілегейлі тұздық және вокта қуырылған көкөністер", desc_en: "A whole salmon baked with herbs, served with creamy sauce and wok-fried vegetables", price: 54590 },
+  ] },
+  { id: "wine", section: "bar", name: "Вино", name_kz: "Шарап", name_en: "Wine", subtitle: "750ml", items: [
+    { name: "Villa Antinori Toscana Rosso", name_kz: "Villa Antinori Toscana Rosso", name_en: "Villa Antinori Toscana Rosso", desc: "красное сухое", desc_kz: "қызыл құрғақ", desc_en: "dry red", price: 32990 },
+    { name: "Villa Antinori Toscana Bianco", name_kz: "Villa Antinori Toscana Bianco", name_en: "Villa Antinori Toscana Bianco", desc: "белое сухое", desc_kz: "ақ құрғақ", desc_en: "dry white", price: 19900 },
+    { name: "Santa Cristina Chianti", name_kz: "Santa Cristina Chianti", name_en: "Santa Cristina Chianti", desc: "красное сухое", desc_kz: "қызыл құрғақ", desc_en: "dry red", price: 19890 },
+    { name: "Santa Cristina Giardino Rosata", name_kz: "Santa Cristina Giardino Rosata", name_en: "Santa Cristina Giardino Rosata", desc: "розовое сухое", desc_kz: "қызғылт құрғақ", desc_en: "dry rosé", price: 19890 },
+    { name: "Don Simon Sauvignon Blanc", name_kz: "Don Simon Sauvignon Blanc", name_en: "Don Simon Sauvignon Blanc", desc: "белое сухое", desc_kz: "ақ құрғақ", desc_en: "dry white", price: 7590 },
+    { name: "Don Simon Cabernet Sauvignon", name_kz: "Don Simon Cabernet Sauvignon", name_en: "Don Simon Cabernet Sauvignon", desc: "красное сухое", desc_kz: "қызыл құрғақ", desc_en: "dry red", price: 7590 },
+    { name: "Jacob's Creek Classic Chardonnay", name_kz: "Jacob's Creek Classic Chardonnay", name_en: "Jacob's Creek Classic Chardonnay", desc: "белое сухое", desc_kz: "ақ құрғақ", desc_en: "dry white", price: 11990 },
+    { name: "Jacob's Creek Shiraz Cabernet", name_kz: "Jacob's Creek Shiraz Cabernet", name_en: "Jacob's Creek Shiraz Cabernet", desc: "красное сухое", desc_kz: "қызыл құрғақ", desc_en: "dry red", price: 11990 },
+  ] },
+  { id: "wine_glass", section: "bar", name: "Вино по бокалам", name_kz: "Бокалмен шарап", name_en: "Wine by glass", subtitle: "150ml", items: [
+    { name: "Villa Antinori Toscana Rosso", name_kz: "Villa Antinori Toscana Rosso", name_en: "Villa Antinori Toscana Rosso", desc: "красное сухое", desc_kz: "қызыл құрғақ", desc_en: "dry red", price: 6990 },
+    { name: "Villa Antinori Toscana Bianco", name_kz: "Villa Antinori Toscana Bianco", name_en: "Villa Antinori Toscana Bianco", desc: "белое сухое", desc_kz: "ақ құрғақ", desc_en: "dry white", price: 3990 },
+    { name: "Santa Cristina Giardino Rosata", name_kz: "Santa Cristina Giardino Rosata", name_en: "Santa Cristina Giardino Rosata", desc: "розовое вино", desc_kz: "қызғылт шарап", desc_en: "rosé wine", price: 4490 },
+    { name: "Kabuki", name_kz: "Kabuki", name_en: "Kabuki", price: 1490 },
+  ] },
+  { id: "sparkling", section: "bar", name: "Игристые вина", name_kz: "Көпіршікті шараптар", name_en: "Sparkling wines", subtitle: "750ml", items: [
+    { name: "Martini Asti", name_kz: "Martini Asti", name_en: "Martini Asti", price: 15790 },
+    { name: "Martini Prosecco", name_kz: "Martini Prosecco", name_en: "Martini Prosecco", price: 15790 },
+    { name: "Abrau Durso", name_kz: "Abrau Durso", name_en: "Abrau Durso", price: 7490 },
+    { name: "Jacob's Creek Sparkling Moscato", name_kz: "Jacob's Creek Sparkling Moscato", name_en: "Jacob's Creek Sparkling Moscato", price: 13290 },
+    { name: "Campo Viejo Cava Brut Reserva", name_kz: "Campo Viejo Cava Brut Reserva", name_en: "Campo Viejo Cava Brut Reserva", price: 14790 },
+    { name: "Moët & Chandon", name_kz: "Moët & Chandon", name_en: "Moët & Chandon", price: 68990 },
+  ] },
+  { id: "beer", section: "bar", name: "Пиво бутылочное", name_kz: "Бөтелке сыра", name_en: "Bottled beer", subtitle: "330ml", items: [
+    { name: "Peroni Nastro Azzurro", price: 2190 },
+    { name: "Corona Extra", price: 2990 },
+    { name: "Tsingtao", price: 2190 },
+    { name: "Tsingtao Alcohol Free", name_kz: "Tsingtao Alcohol Free", name_en: "Tsingtao Alcohol Free", desc: "безалкогольное", desc_kz: "алкогольсіз", desc_en: "non-alcoholic", price: 2190 },
+    { name: "Tiger", price: 1590 },
+    { name: "Miller", price: 1590 },
+    { name: "Heineken", price: 1890 },
+    { name: "Asahi Super Dry Japan", price: 2190 },
+  ] },
+  { id: "cocktails_na", section: "bar", name: "Безалкогольные коктейли", name_kz: "Алкогольсыз коктейлдер", name_en: "Non-alcoholic cocktails", items: [
+    { name: "Tequila Sunrise", price: 1090 },
+    { name: "Весенний Пунш", name_kz: "Көктемгі пунш", name_en: "Spring Punch", price: 1090 },
+    { name: "Гавайи", name_kz: "Гавайи", name_en: "Hawaii", price: 1790 },
+    { name: "Мохито Энерджи", name_kz: "Мохито Энерджи", name_en: "Mojito Energy", price: 1990 },
+    { name: "Raspberry Sunrise", price: 1290 },
+    { name: "Tropical Paradise", price: 1090 },
+    { name: "Purple Rain", price: 1490 },
+    { name: "Izakaya", price: 1390 },
+    { name: "Мохито", name_kz: "Мохито", name_en: "Mojito", price: 1490 },
+    { name: "Тихий Океан", name_kz: "Тыныш Мұхит", name_en: "Quiet Ocean", price: 1390 },
+  ] },
+  { id: "cocktails", section: "bar", name: "Алкогольные коктейли", name_kz: "Алкогольдік коктейлдер", name_en: "Alcoholic cocktails", items: [
+    { name: "Aperol Spritz", price: 3290 },
+    { name: "Cosmopolitan", price: 2090 },
+    { name: "Gin Fizz Twist", price: 2390 },
+    { name: "Gin Tonic", name_kz: "Джин Тоник", name_en: "Gin Tonic", price: 2390 },
+    { name: "Izakaya", price: 2890 },
+    { name: "Long Island Ice Tea", price: 2890 },
+    { name: "Mai Tai", price: 1990 },
+    { name: "Margarita", price: 2190 },
+    { name: "Negroni", price: 2290 },
+    { name: "Pink Strawberry Sour", price: 2090 },
+    { name: "Sex on the Beach", price: 1390 },
+    { name: "Tequila Sunrise", price: 1890 },
+    { name: "Whiskey Sour", price: 2290 },
+    { name: "Голубая Лагуна", name_kz: "Көк Лагуна", name_en: "Blue Lagoon", price: 2490 },
+    { name: "Bacardi Daiquiri", price: 1490 },
+    { name: "Bacardi Mojito", price: 1590 },
+    { name: "Bombay Tonic", price: 2490 },
+    { name: "Martini Fiero & Tonic", price: 2790 },
+    { name: "Highball", price: 2690 },
+  ] },
+  { id: "shots", section: "bar", name: "Шоты", name_kz: "Шоттар", name_en: "Shots", items: [
+    { name: "B-52", price: 2290 },
+    { name: "B-53", price: 2490 },
+    { name: "Hiroshima", price: 2290 },
+    { name: "Горящий Ламборгини", name_kz: "Жанып тұрған Ламборгини", name_en: "Burning Lamborghini", price: 3790 },
+    { name: "Медуза", name_kz: "Медуза", name_en: "Medusa", price: 1790 },
+    { name: "Опухоль Мозга", name_kz: "Ми ісігі", name_en: "Brain Hemorrhage", price: 1790 },
+  ] },
+  { id: "sake", section: "bar", name: "Саке Япония", name_kz: "Жапония сакесі", name_en: "Japanese Sake", subtitle: "150ml", items: [
+    { name: "Choya", price: 4790 },
+    { name: "Choya Silver Red", price: 4690 },
+    { name: "Choya Dry", price: 3990 },
+    { name: "Matsui Blended The San-In", price: 3690 },
+    { name: "Matsui Blended The Tottori", price: 3690 },
+  ] },
+  { id: "whisky_japan", section: "bar", name: "Виски Япония", name_kz: "Жапония вискісі", name_en: "Japanese Whisky", subtitle: "50ml", items: [
+    { name: "The San-In", price: 3690 },
+    { name: "The Tottori", price: 4190 },
+  ] },
+  { id: "whisky_single", section: "bar", name: "Односолодовый виски", name_kz: "Бір солодты виски", name_en: "Single Malt Whisky", subtitle: "50ml", items: [
+    { name: "The Glenlivet Founders Reserve", price: 4190 },
+    { name: "The Glenlivet \"Excellence\" 12Y.O.", price: 4390 },
+    { name: "Aberfieldy 12Y.O", price: 3290 },
+    { name: "Macallan 12.YO 700ML", price: 110990 },
+  ] },
+  { id: "whisky_scotch", section: "bar", name: "Шотландский виски", name_kz: "Шотландия вискісі", name_en: "Scotch Whisky", subtitle: "50ml", items: [
+    { name: "Ballantine's Finest", price: 1890 },
+    { name: "Ballantine's Passion", price: 1490 },
+    { name: "Chivas Regal 12Y.O.", price: 3590 },
+    { name: "Chivas Regal 18Y.O.", price: 6190 },
+    { name: "Dewar's White Label", price: 2190 },
+    { name: "Dewar's Caribean 8Y.O.", price: 2290 },
+    { name: "Dewar's Japanese 8Y.O.", price: 2290 },
+    { name: "Dewar's Portuguese 8Y.O.", price: 2290 },
+    { name: "William Lawson's", price: 1890 },
+    { name: "William Lawsons Super Spiced", price: 1990 },
+  ] },
+  { id: "jameson", section: "bar", name: "Jameson Family", name_kz: "Jameson Family", name_en: "Jameson Family", subtitle: "50ml", items: [
+    { name: "Jameson Original", price: 2290 },
+    { name: "Jameson Black Barrel", price: 2890 },
+    { name: "Jameson Orange", price: 2190 },
+    { name: "Jameson Crested", price: 2890 },
+  ] },
+  { id: "bourbon", section: "bar", name: "Бурбон", name_kz: "Бурбон", name_en: "Bourbon", subtitle: "50ml", items: [
+    { name: "Four Roses", price: 1990 },
+  ] },
+  { id: "cognac_fr", section: "bar", name: "Французский коньяк", name_kz: "Француз коньягы", name_en: "French Cognac", subtitle: "50ml", items: [
+    { name: "Hennessy V.S", price: 3790 },
+    { name: "Hennessy V.S.O.P", price: 5390 },
+    { name: "Martell V.S.", price: 2990 },
+    { name: "Martell V.S.O.P", price: 4490 },
+  ] },
+  { id: "cognac_arm", section: "bar", name: "Армянский коньяк", name_kz: "Армян коньягы", name_en: "Armenian Cognac", subtitle: "50ml", items: [
+    { name: "Ararat 5Y.O.", price: 1790 },
+    { name: "Ararat Apricot", price: 1990 },
+    { name: "Ararat Cherry", price: 1790 },
+    { name: "Ararat Akhtamar 10Y.O.", price: 2190 },
+  ] },
+  { id: "vermouth", section: "bar", name: "Вермуты", name_kz: "Вермуттар", name_en: "Vermouths", subtitle: "100ml", items: [
+    { name: "Martini Fiero", price: 1990 },
+    { name: "Martini Bianco", price: 1990 },
+    { name: "Martini Rosso", price: 1990 },
+    { name: "Martini Bitter", price: 1990 },
+  ] },
+  { id: "vodka", section: "bar", name: "Водка", name_kz: "Арақ", name_en: "Vodka", subtitle: "50ml", items: [
+    { name: "Absolut Elyx", price: 2790 },
+    { name: "Absolut Original", price: 1890 },
+    { name: "Absolut Passionfruit", price: 1990 },
+    { name: "Absolut Citron", price: 2290 },
+    { name: "Grey Goose", price: 2690 },
+    { name: "Онегин", name_kz: "Онегин", name_en: "Onegin", price: 2690 },
+    { name: "Jinro Chamisul", name_kz: "Jinro Chamisul", name_en: "Jinro Chamisul", desc: "корейская водка", desc_kz: "корей арағы", desc_en: "Korean soju", price: 6790 },
+  ] },
+  { id: "tequila", section: "bar", name: "Текила", name_kz: "Текила", name_en: "Tequila", subtitle: "50ml", items: [
+    { name: "Olmeca Blanco", price: 1990 },
+    { name: "Olmeca Gold", price: 1990 },
+    { name: "Patron Silver", price: 2590 },
+    { name: "Avion Silver", price: 2790 },
+  ] },
+  { id: "rum_cuba", section: "bar", name: "Кубинский ром", name_kz: "Куба ромы", name_en: "Cuban Rum", subtitle: "50ml", items: [
+    { name: "Havana Club 3 Y.O", price: 1490 },
+    { name: "Havana Club Especial", price: 1990 },
+    { name: "Havana Club Cuban Spiced", price: 1990 },
+    { name: "Havana Club 7 Y.O.", price: 1990 },
+  ] },
+  { id: "rum_pr", section: "bar", name: "Ром Пуэрто-Рико", name_kz: "Пуэрто-Рико ромы", name_en: "Puerto Rico Rum", subtitle: "50ml", items: [
+    { name: "Bacardi Carta Blanco", price: 1590 },
+    { name: "Bacardi Carta Negra", price: 1590 },
+    { name: "Bacardi Oakheart", price: 1590 },
+    { name: "Bacardi Spiced", price: 1590 },
+  ] },
+  { id: "liqueurs", section: "bar", name: "Настойки и ликёры", name_kz: "Настойка мен ликёрлар", name_en: "Liqueurs", subtitle: "50ml", items: [
+    { name: "Becherovka", price: 1490 },
+    { name: "Malibu Coconut Rum", price: 2090 },
+    { name: "Kahlua", price: 2390 },
+    { name: "Baileys", price: 1990 },
+    { name: "Jagermeister", price: 2290 },
+    { name: "Sambuca", price: 1890 },
+    { name: "Absinthe", name_kz: "Абсент", name_en: "Absinthe", price: 1990 },
+    { name: "Cointreau", price: 1990 },
+    { name: "Peachtree", price: 1990 },
+    { name: "Blue Curacao", price: 1990 },
+    { name: "Aperol", price: 2390 },
+    { name: "Campari", price: 2190 },
+  ] },
+  { id: "gin", section: "bar", name: "Джин", name_kz: "Джин", name_en: "Gin", subtitle: "50ml", items: [
+    { name: "Beefeater", price: 1790 },
+    { name: "Beefeater Pink Strawberry", price: 2190 },
+    { name: "Beefeater Blackberry", price: 1790 },
+    { name: "Bombay Sapphire", price: 1990 },
+  ] },
+  { id: "tea", section: "bar", name: "Чайная коллекция", name_kz: "Шай коллекциясы", name_en: "Tea collection", items: [
+    { name: "Пуэр Вишня-Корица", name_kz: "Пуэр Шие-Дарчын", name_en: "Puer Cherry-Cinnamon", price: 1390 },
+    { name: "Шишкин Лес", name_kz: "Шишкин Орманы", name_en: "Pine Forest", price: 1390 },
+    { name: "Улун Молочный Чай Сянь Цзинь Сю Ань", name_kz: "Улун Сүтті Шай", name_en: "Oolong Milk Tea Xian Jin Xiu An", price: 1390 },
+    { name: "Лесная Земляника", name_kz: "Орман Бүлдіргені", name_en: "Wild Strawberry", price: 1390 },
+    { name: "Секрет Гейши", name_kz: "Гейша сыры", name_en: "Geisha Secret", price: 1390 },
+    { name: "Марокканский", name_kz: "Марокко шайы", name_en: "Moroccan", price: 1390 },
+    { name: "Ташкентский", name_kz: "Ташкент шайы", name_en: "Tashkent", price: 1390 },
+    { name: "Ягодный", name_kz: "Жидекті", name_en: "Berry", price: 1390 },
+    { name: "Фруктовый", name_kz: "Жемісті", name_en: "Fruit", price: 1390 },
+    { name: "Малиновый", name_kz: "Таңқурайлы", name_en: "Raspberry", price: 1390 },
+    { name: "Байский", name_kz: "Бай шайы", name_en: "Bai", price: 1390 },
+    { name: "Чай Чёрный", name_kz: "Қара шай", name_en: "Black tea", price: 990 },
+    { name: "Чай Зелёный", name_kz: "Жасыл шай", name_en: "Green tea", price: 990 },
+  ] },
+  { id: "coffee", section: "bar", name: "Кофе", name_kz: "Кофе", name_en: "Coffee", items: [
+    { name: "Double Espresso", price: 990 },
+    { name: "Americano", price: 990 },
+    { name: "Cappuccino", name_kz: "Капучино", name_en: "Cappuccino", price: 1050 },
+    { name: "Flat White", price: 1050 },
+    { name: "Latte", name_kz: "Латте", name_en: "Latte", price: 1050 },
+    { name: "Raf", price: 1790 },
+    { name: "Frappuccino", name_kz: "Фраппучино", name_en: "Frappuccino", price: 1690 },
+    { name: "Гляссе", name_kz: "Гляссе", name_en: "Glacé", price: 1590 },
+    { name: "Espresso", price: 700 },
+  ] },
+  { id: "lemonades", section: "bar", name: "Лимонады", name_kz: "Лимонадтар", name_en: "Lemonades", items: [
+    { name: "Клубника Огурец", name_kz: "Құлпынай Қияр", name_en: "Strawberry Cucumber", price: 2590 },
+    { name: "Киви Клубника", name_kz: "Киви Құлпынай", name_en: "Kiwi Strawberry", price: 2590 },
+    { name: "Киви Лайм", name_kz: "Киви Лайм", name_en: "Kiwi Lime", price: 2590 },
+    { name: "Манго Маракуйя", name_kz: "Манго Маракуйя", name_en: "Mango Passion Fruit", price: 2590 },
+    { name: "Тропический", name_kz: "Тропикалық", name_en: "Tropical", price: 2590 },
+    { name: "Гранат Малина", name_kz: "Анар Таңқурай", name_en: "Pomegranate Raspberry", price: 2590 },
+    { name: "Ягодный", name_kz: "Жидекті", name_en: "Berry", price: 2590 },
+    { name: "Мохито", name_kz: "Мохито", name_en: "Mojito", price: 2590 },
+    { name: "Турецкий", name_kz: "Түрік лимонады", name_en: "Turkish", price: 2590 },
+    { name: "Izakaya", price: 2590 },
+  ] },
+  { id: "cold_drinks", section: "bar", name: "Холодные напитки", name_kz: "Суық сусындар", name_en: "Cold drinks", items: [
+    { name: "Coca-Cola / Fanta / Sprite", name_kz: "Coca-Cola / Fanta / Sprite", name_en: "Coca-Cola / Fanta / Sprite", desc: "0,25л", desc_kz: "0,25 л", desc_en: "0.25 L", price: 990 },
+    { name: "Turan Water", name_kz: "Turan Water", name_en: "Turan Water", desc: "0,5л", desc_kz: "0,5 л", desc_en: "0.5 L", price: 890 },
+    { name: "Gracio в ассортименте", name_kz: "Gracio ассортиментте", name_en: "Gracio assortment", price: 1490 },
+    { name: "Swell в ассортименте", name_kz: "Swell ассортиментте", name_en: "Swell assortment", price: 2190 },
+    { name: "Red Bull", name_kz: "Red Bull", name_en: "Red Bull", desc: "0,25л", desc_kz: "0,25 л", desc_en: "0.25 L", price: 1790 },
+    { name: "Schweppes", name_kz: "Schweppes", name_en: "Schweppes", desc: "0,33л", desc_kz: "0,33 л", desc_en: "0.33 L", price: 1290 },
+    { name: "Borjomi", name_kz: "Borjomi", name_en: "Borjomi", price: 1290 },
+  ] },
+  { id: "milkshakes", section: "bar", name: "Милкшейки", name_kz: "Милкшейктер", name_en: "Milkshakes", items: [
+    { name: "Банановый", name_kz: "Бананды", name_en: "Banana", price: 2290 },
+    { name: "Клубника Банан", name_kz: "Құлпынай Банан", name_en: "Strawberry Banana", price: 2290 },
+    { name: "Клубничный", name_kz: "Құлпынайлы", name_en: "Strawberry", price: 2590 },
+    { name: "Шоколадный", name_kz: "Шоколадты", name_en: "Chocolate", price: 2590 },
+  ] },
+  { id: "fresh", section: "bar", name: "Фреш", name_kz: "Фреш", name_en: "Fresh juice", items: [
+    { name: "Апельсиновый", name_kz: "Апельсинді", name_en: "Orange", price: 2490 },
+    { name: "Яблоко Морковь", name_kz: "Алма Сәбіз", name_en: "Apple Carrot", price: 1290 },
+    { name: "Яблочный", name_kz: "Алмалы", name_en: "Apple", price: 1290 },
+  ] },
+  { id: "cigarettes", section: "bar", name: "Сигареты", name_kz: "Темекі", name_en: "Cigarettes", items: [
+    { name: "Dunhill", price: 1990 },
+    { name: "Esse", price: 2090 },
+    { name: "Marlboro", price: 1990 },
+    { name: "Richmond", price: 1890 },
+    { name: "Iqos", price: 2090 },
+    { name: "Glo", price: 490 },
+    { name: "Lighter / Зажигалка", name_kz: "Зажигалка", name_en: "Lighter", price: 490 },
+  ] },
 ];
 
 // ─────────────────────────────
@@ -1284,14 +1018,15 @@ const menuData = [
 // ─────────────────────────────
 const GROUPS = [
   // кухня
+  { id: 'special', section: 'kitchen', kanji: '特別', cats: ['special'] },
   { id: 'company', section: 'kitchen', kanji: '盛り合わせ', name: 'На компанию', name_kz: 'Компанияға', name_en: 'To share', cats: ['sets', 'banquet'] },
   { id: 'sushi', section: 'kitchen', kanji: '寿司', name: 'Суши и роллы', name_kz: 'Суши мен роллдар', name_en: 'Sushi & Rolls', cats: ['rolls', 'tempura_rolls', 'warm_rolls', 'hosomaki', 'nigiri', 'sashimi'] },
   { id: 'salads', section: 'kitchen', kanji: 'サラダ', cats: ['salads'] },
   { id: 'starters', section: 'kitchen', kanji: '前菜', name: 'Закуски', name_kz: 'Тіскебасарлар', name_en: 'Starters', cats: ['cold_appetizers', 'asian_snacks', 'hot_appetizers'] },
   { id: 'soups', section: 'kitchen', kanji: '汁物', cats: ['soups'] },
-  { id: 'mains', section: 'kitchen', kanji: '主菜', name: 'Горячие блюда', name_kz: 'Ыстық тағамдар', name_en: 'Main Dishes', cats: ['hot_dishes', 'wok'] },
+  { id: 'mains', section: 'kitchen', kanji: '主菜', cats: ['hot_dishes'] },
   { id: 'grill', section: 'kitchen', kanji: '焼き物', name: 'Гриль и рыба', name_kz: 'Гриль және балық', name_en: 'Grill & Fish', cats: ['grill', 'fish'] },
-  { id: 'rice', section: 'kitchen', kanji: 'ご飯・麺', cats: ['rice_noodles'] },
+  { id: 'rice', section: 'kitchen', kanji: 'ご飯・麺', name: 'Вок, рис и лапша', name_kz: 'Вок, күріш және кеспе', name_en: 'Wok, Rice & Noodles', cats: ['rice_noodles', 'wok'] },
   { id: 'bento', section: 'kitchen', kanji: '弁当', cats: ['bento'] },
   { id: 'desserts', section: 'kitchen', kanji: '甘味', cats: ['desserts'] },
   { id: 'kids', section: 'kitchen', kanji: 'お子様', cats: ['kids'] },
@@ -1367,7 +1102,8 @@ const groupCount = (g) => groupCats(g).reduce((s, c) => s + c.items.length, 0);
 
 function formatNum(n) { return n.toLocaleString('ru-RU'); }
 function formatPrice(n) { return formatNum(n) + ' ₸'; }
-function portion(s) { return (s || '').replace(/(\d)\s*ml\b/i, '$1 мл').replace(/(\d)\s*шт\b/, '$1 шт'); }
+function portion(s) { return currentLang === 'en' ? (s || '').replace(/(\d)\s*ml\b/i, '$1 ml').replace(/(\d)\s*шт(?![а-яё])/, '$1 pc') : (s || '').replace(/(\d)\s*ml\b/i, '$1 мл').replace(/(\d)\s*шт(?![а-яё])/, currentLang === 'kz' ? '$1 дана' : '$1 шт'); }
+function localDesc(i) { return (currentLang === 'kz' && i.desc_kz) || (currentLang === 'en' && i.desc_en) || i.desc || ''; }
 
 function plural(n, a, b, c) {
   const m = Math.abs(n) % 100, m1 = m % 10;
@@ -1542,7 +1278,7 @@ function renderMenu() {
           <button class="dish-photo" data-photo="${item.img}" aria-label="${localName(item)}"><img src="${item.img}" alt="" loading="lazy"></button>
           <div class="dish-body">
             <h4 class="dish-name">${localName(item)}</h4>
-            ${item.desc ? `<p class="dish-desc">${item.desc}</p>` : ''}
+            ${item.desc ? `<p class="dish-desc">${localDesc(item)}</p>` : ''}
             <div class="dish-foot">
               <span class="dish-price">${formatNum(item.price)}<small>₸</small></span>
               ${addBtn}
@@ -1558,7 +1294,7 @@ function renderMenu() {
             <span class="dish-price">${formatNum(item.price)}<small>₸</small></span>
             <button class="add" data-key="${key}" data-name="${item.name}" data-cat="${cat.name}" data-price="${item.price}" aria-label="${t('add')}: ${localName(item)}"></button>
           </div>
-          ${item.desc ? `<p class="dish-desc">${item.desc}</p>` : ''}`;
+          ${item.desc ? `<p class="dish-desc">${localDesc(item)}</p>` : ''}`;
         list.appendChild(li);
       });
       section.appendChild(list);
@@ -1586,7 +1322,7 @@ function matchesSearch(item, cat, g) {
   const norm = (x) => (x || '').toLowerCase().replace(/ё/g, 'е');
   // отрезаем окончание: «креветки» находит «креветками», «роллы» — «ролл»
   const q = norm(searchQuery).split(/\s+/).map(w => w.length >= 5 ? w.replace(/[аяыиоеуюьй]$/, '') : w).join(' ');
-  return [item.name, item.name_kz, item.name_en, item.desc, cat.name, cat.name_kz, cat.name_en, g.name, g.name_en]
+  return [item.name, item.name_kz, item.name_en, item.desc, item.desc_kz, item.desc_en, cat.name, cat.name_kz, cat.name_en, g.name, g.name_en]
     .some(x => norm(x).includes(q));
 }
 
@@ -1640,10 +1376,10 @@ function syncLangUI() {
 //  CART
 // ─────────────────────────────
 function loadCart() {
-  try { return JSON.parse(store('izakaya_cart')) || []; } catch (e) { return []; }
+  try { return JSON.parse(store('izakaya_cart_v2')) || []; } catch (e) { return []; }
 }
 function saveCart() {
-  store('izakaya_cart', JSON.stringify(cart));
+  store('izakaya_cart_v2', JSON.stringify(cart));
 }
 
 function addToCart(key, name, price, cat) {
