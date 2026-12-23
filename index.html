@@ -1275,7 +1275,7 @@ function renderMenu() {
         const addBtn = `<button class="add" data-key="${key}" data-name="${item.name}" data-cat="${cat.name}" data-price="${item.price}" aria-label="${t('add')}: ${localName(item)}"></button>`;
         if (photo) {
           li.innerHTML = `
-          <button class="dish-photo" data-photo="${item.img}" aria-label="${localName(item)}"><img src="${item.img.replace('img/', 'img/s/')}" alt="" width="320" height="320" ${totalVisible <= 3 ? 'fetchpriority="high"' : 'loading="lazy"'}></button>
+          <button class="dish-photo" data-photo="${item.img}" aria-label="${localName(item)}"><img src="${item.img.replace('img/', 'img/s/')}" alt="" width="400" height="400" ${totalVisible <= 3 ? 'fetchpriority="high"' : 'loading="lazy"'}></button>
           <div class="dish-body">
             <h4 class="dish-name">${localName(item)}</h4>
             ${item.desc ? `<p class="dish-desc">${localDesc(item)}</p>` : ''}
